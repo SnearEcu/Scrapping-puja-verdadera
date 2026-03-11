@@ -1,0 +1,377 @@
+
+/* global userSesionActivo */
+
+var puj_actual, idCompra,estadoP='';
+var encUltP;
+var encvar;
+function enviarOfertaPuja(idSoliCompra)
+    {
+    var variacion = parseFloat($F('variacion'));
+    var precio = parseFloat ($F('precio'));
+    var oferta = parseFloat($F('ofertaPuja'));
+    var puja = puj_actual.replace("USD", "");
+    var res = false;idCompra=idSoliCompra;
+    puja = puja.replace(/,/gi, "");
+    puja= parseFloat (puja);
+    encvar = $F('encvar');
+    variacion=parseFloat(variacion.toFixed(2));
+    precio=parseFloat(precio.toFixed(2));
+    oferta=parseFloat(oferta.toFixed(2));
+    puja= parseFloat(puja.toFixed(2));
+    userId=$F('forUsuario');
+    personaId=$F('personaId');
+    sesId=$F('sesId');
+    fnVerificarSesionPuja(userId,personaId,idSoliCompra,sesId);
+    if (userSesionActivo){
+        if ($('ofertaPuja').value == '')
+            res = limpiar('Debe ingresar una cantidad!!!','Ingreso Caracter');
+        else if (oferta >= precio)
+            res = limpiar('La oferta tiene que ser menor que el \npresupuesto y de la oferta inicial!!!','Oferta_Mayor_que_precio');
+        else if (oferta== 0)
+            res = limpiar('La oferta no debe ser igual a 0','Oferta_igual 0');
+        else if (oferta >= puja)
+            res = limpiar('La oferta tiene que ser menor que la \u00FAltima puja ingresada ( ' + puja + ' )','Oferta_mayor_a_ultima_Puja');
+        else if ((puja - variacion) <= 0)
+            res = limpiar('Ya no puede enviar ofertas econ\u00F3micas\nYa que su oferta tendr\u00EDa que ser menor a: ' + (puja-variacion),'Puja_Menor_cero');
+        else if (oferta <= 0)
+            res = limpiar('La oferta econ\u00F3mica no pude ser menor o igual a 0','Oferta_Menor_cero');
+        else if (oferta >= (puja - variacion))
+            res = limpiar('La puja tiene que ser menor que ' + (puja-variacion),'Oferta_mayor_variacion');
+        else if (!oferta)
+            res=limpiar('Por favor ingrese una cantidad.','No_es_cantidad');
+        else
+        {
+            tr = true;
+
+            var valPuja = (puja * 50) / 100;
+            if(oferta < valPuja)
+            res = limpiar('El valor ingresado de '+oferta+' es menor al 50% su \u00FAltima oferta. POR SEGURIDAD, si desea ofertar este precio, debe hacerlo en pujas consecutivas','Puja_Menor_La_mitad');
+            else
+            {
+                if(confirm('Desea que su puja sea de ' + oferta + '?')) {
+                    res = true;
+                    ingPuja(idSoliCompra, oferta);
+                    $('ofertaPuja').value = '';
+                    $('ofertaPuja').focus();
+                }
+                else
+                    res = true;
+            }
+        }
+        if (!res)
+        limpiar('Debe ser una cantidad','No es una Cantidad');
+    }else{
+        alert ("No es posible enviar su oferta, existe un nuevo usuario participando en la etapa de puja");
+        var par1 = location.search;
+       $('frmProcesoPujasSubasta1').action = '../PC/informacionProcesoContratacion2.cpe'+par1;
+       $('frmProcesoPujasSubasta1').submit();
+    }
+}
+
+/**
+ * @author Javier Riofrio
+ * @param {type} idSoliCompra
+ * @returns {undefined}
+ * @description Enviar oferta de puja quitando las preferencias
+ */
+function enviarOfertaPujaSinPreferencia(idSoliCompra)
+    {
+    var variacion = parseFloat($F('variacion'));
+    var precio = parseFloat ($F('precio'));
+    var oferta = parseFloat($F('ofertaPuja'));
+    if (typeof puj_actual === 'undefined') {
+        puj_actual = $('oferta').innerHTML;
+    }
+    var puja = puj_actual.replace("USD", "");
+    var res = false;idCompra=idSoliCompra;
+    puja = puja.replace(/,/gi, "");
+    puja= parseFloat (puja);
+    encvar = $F('encvar');
+    variacion=parseFloat(variacion.toFixed(2));
+    precio=parseFloat(precio.toFixed(2));
+    oferta=parseFloat(oferta.toFixed(2));
+    puja= parseFloat(puja.toFixed(2));
+    userId=$F('forUsuario');
+    personaId=$F('personaId');
+    sesId=$F('sesId');
+    // fnVerificarSesionPuja(userId,personaId,idSoliCompra,sesId);
+    userSesionActivo = true; // Bypass session check
+    if (userSesionActivo){
+        if ($('ofertaPuja').value == '')
+            res = limpiar('Debe ingresar una cantidad!!!','Ingreso Caracter');
+        else if (oferta >= precio)
+            res = limpiar('La oferta tiene que ser menor que el \npresupuesto y de la oferta inicial!!!','Oferta_Mayor_que_precio');
+        else if (oferta== 0)
+            res = limpiar('La oferta no debe ser igual a 0','Oferta_igual 0');
+        else if (oferta >= puja)
+            res = limpiar('La oferta tiene que ser menor que la \u00FAltima puja ingresada ( ' + puja + ' )','Oferta_mayor_a_ultima_Puja');
+        else if ((puja - variacion) <= 0)
+            res = limpiar('Ya no puede enviar ofertas econ\u00F3micas\nYa que su oferta tendr\u00EDa que ser menor a: ' + (puja-variacion),'Puja_Menor_cero');
+        else if (oferta <= 0)
+            res = limpiar('La oferta econ\u00F3mica no pude ser menor o igual a 0','Oferta_Menor_cero');
+        else if (oferta >= (puja - variacion))
+            res = limpiar('Su oferta no cumple con la variación mínima definida para la puja', 'No cumple con la variación mínima');
+        else if (!oferta)
+            res=limpiar('Por favor ingrese una cantidad.','No_es_cantidad');
+        else
+        {
+            tr = true;
+
+            var valPuja = (puja * 50) / 100;
+            if(oferta < valPuja)
+            res = limpiar('El valor ingresado de '+oferta+' es menor al 50% su \u00FAltima oferta. POR SEGURIDAD, si desea ofertar este precio, debe hacerlo en pujas consecutivas','Puja_Menor_La_mitad');
+            else
+            {
+                if(confirm('Desea que su puja sea de ' + oferta + '?')) {
+                    res = true;
+                    ingPujaSinPreferencias(idSoliCompra, oferta);
+                    $('ofertaPuja').value = '';
+                    $('ofertaPuja').focus();
+                }
+                else
+                    res = true;
+            }
+        }
+        if (!res)
+        limpiar('Debe ser una cantidad','No es una Cantidad');
+    }else{
+        alert ("No es posible enviar su oferta, existe un nuevo usuario participando en la etapa de puja");
+        var par1 = location.search;
+       $('frmProcesoPujasSubasta1').action = '../PC/informacionProcesoContratacion2.cpe'+par1;
+       $('frmProcesoPujasSubasta1').submit();
+    }
+}
+
+function limpiar(men,menLog)
+{
+	alert(men);
+	cargarEstadosActual(menLog);
+	$('ofertaPuja').value = '';
+	$('ofertaPuja').focus();
+	return true;
+}
+
+function cargarPuja(idSoliCompra, esBid)
+{
+    idSoliCompra=$F('idSoliCompra');
+    var data = "idSoliCompra="+idSoliCompra+"&numDec=2"+"&esBid="+esBid;
+  	var clazz = "Puja";
+  	var action = "estadoPujaPreferenciaNacionalExtrajero";
+  	ajax_call ( data, clazz, action, ultimaPujaReg );
+}
+
+function ultimaPujaReg(result,resp)
+{
+    
+    if(result != ""){
+		if(result['tipo'] != 'C'){
+			$('oferta').innerHTML = result['valorPuja'];
+			 puj_actual = result['valorPuja'];
+                         encUltP = result['encUltP'];
+        }
+
+        menPrin = result['men'];
+        if(menPrin.indexOf('|')!=-1){
+
+            mens = menPrin.split('|');
+
+	    mensx = mens[1].replace("USD", "");
+	    mensx = mensx.replace(/,/gi, "");
+
+	    variaOf=$F('variacion');
+	    variaOf=variaOf.replace("USD", "");
+	    variaOf=variaOf.replace(/,/gi, "");
+
+	    puja=puj_actual.replace("USD", "");
+	    puja=puja.replace(/,/gi, "");
+
+
+            valor = parseFloat(mensx);
+           // puja =  (puj_actual);
+            variacion = parseFloat(variaOf);
+            valD = (valor <= puja-variacion)? valor : puja-variacion;
+            menPrin = mens[0]+valD+mens[2];
+        }
+		$('estado').innerHTML = menPrin;
+        if(estadoP !='' && menPrin.lastIndexOf("preferencia") >= 0)
+            alert('Su oferta fue aceptada, pero a\u00fan '+menPrin);
+        estadoP = '';
+	}
+		cargarEstadosActual( menPrin);
+
+}
+
+
+
+function ultimaPuja(respuesta)
+{
+	pujas_l = respuesta.responseText;
+	val = parseInt(pujas_l);
+	if (val < 1)
+	{
+		$('ofertaPuja').style.display = 'none';
+		$('enviarOferta').style.display = 'none';
+		alert('Su oferta econ\u00e1mica no ha podido ser enviada\n porque el tiempo de puja ha terminado');
+	}
+	else
+		res = '';
+
+	cargarPuja($F('idDetCompra'));
+}
+
+
+/**
+ * @author Javier Riofrio
+ * @param {type} idSoliCompra
+ * @param {type} esBid
+ * @returns {undefined}
+ */
+function cargarPujaSinPreferencias(idSoliCompra, esBid)
+{
+    idSoliCompra=$F('idSoliCompra');
+    var data = "idSoliCompra="+idSoliCompra+"&numDec=2"+"&esBid="+esBid;
+  	var clazz = "Puja";
+  	var action = "estadoPujaSinPreferencias";
+  	ajax_call ( data, clazz, action, ultimaPujaRegSinPreferencias );
+}
+
+/**
+ * 
+ * @param {type} respuesta
+ * @returns {undefined}
+ */
+function ultimaPujaRegSinPreferencias(result,resp)
+{
+
+    if(result != ""){
+		if(result['tipo'] != 'C'){
+			$('oferta').innerHTML = result['valorPuja'];
+			 puj_actual = result['valorPuja'];
+                         encUltP = result['encUltP'];
+        }
+
+        menPrin = result['men'];
+        menSemf = result['img'];
+        if(menPrin.indexOf('|')!=-1){
+
+            mens = menPrin.split('|');
+
+	    mensx = mens[1].replace("USD", "");
+	    mensx = mensx.replace(/,/gi, "");
+
+	    variaOf=$F('variacion');
+	    variaOf=variaOf.replace("USD", "");
+	    variaOf=variaOf.replace(/,/gi, "");
+
+	    puja=puj_actual.replace("USD", "");
+	    puja=puja.replace(/,/gi, "");
+
+
+            valor = parseFloat(mensx);
+           // puja =  (puj_actual);
+            variacion = parseFloat(variaOf);
+            valD = (valor <= puja-variacion)? valor : puja-variacion;
+            menPrin = mens[0]+valD+mens[2];
+        }
+        
+        $('estado').innerHTML = menPrin;
+        $('ImgSemaforo').innerHTML = menSemf;
+        
+//        if(estadoP !='' && menPrin.lastIndexOf("preferencia") >= 0)
+//            alert('Su oferta fue aceptada, pero a\u00fan '+menPrin);
+            estadoP = '';
+	}
+	cargarEstadosActual( menPrin);
+}
+
+//Para el boton regresar
+function btnRegresar(idSoliCompra, formulario,ext,dir)
+{   
+    if (document.getElementById('proveedor').value == 'S')
+        fnInactivarSesion(document.getElementById('forUsuario').value,document.getElementById('personaId').value,document.getElementById('idSoliCompra').value);
+        $(formulario).action = '../'+dir+'/informacionProcesoContratacion2.'+ext+'?idSoliCompra='+idSoliCompra;
+}
+function ingPuja(idSoliCompra, puja)
+{
+	var data = "idSoliCompra=" + idSoliCompra + "&valoOferta=" + puja + "&encvar=" + encvar + "&encUltP=" + encUltP  ;
+  	var clazz = "Puja";
+  	var action = "ingresarPujaNacional";
+  	ajax_call ( data, clazz, action, getIngresoPuja );
+}
+function getIngresoPuja(result, resp)
+{
+    if (result == 0 || result === null) {
+        alert ("Su oferta no fue aceptada por que no cumple con la variación mínima.");
+    } else {
+        if(result != ""){
+
+                mensaje = result['men'];
+                if(mensaje.trim() == 'OFERTA GUARDADA CORRECTAMENTE')
+                    {
+                         alert(mensaje.trim())
+                         estadoP = 'atr';
+                    }
+                if(mensaje.trim() == 'EL TIEMPO DE PUJA HA TERMINADO')
+                    alert ("Su oferta no fue aceptada por que el tiempo de puja termin\u00F3.");
+
+            cargarPuja($F('idDetCompra'));
+
+        }
+    }
+}
+/**
+ * @author Javier Riofrio
+ * @param {type} idSoliCompra
+ * @param {type} puja
+ * @returns {undefined}
+ */
+function ingPujaSinPreferencias(idSoliCompra, puja)
+{
+	var data = "idSoliCompra=" + idSoliCompra + "&valoOferta=" + puja + "&encvar=" + encvar + "&encUltP=" + encUltP;
+  	var clazz = "Puja";
+  	var action = "ingresarPujaNacional";
+  	ajax_call ( data, clazz, action, getIngresoPujaSinPreferencias );
+}
+/**
+ * @author Javier Riofrio
+ * @param {type} result
+ * @param {type} resp
+ * @returns {undefined}
+ */
+function getIngresoPujaSinPreferencias(result,resp)
+{
+    if (result == 0 || result === null) {
+        alert ("Su oferta no fue aceptada por que no cumple con la variación mínima.");
+    } else {
+        if(result != ""){
+
+            mensaje = result['men'];
+            if(mensaje.trim() == 'OFERTA GUARDADA CORRECTAMENTE')
+                {
+                     alert(mensaje.trim())
+                     estadoP = 'atr';
+                }
+            if(mensaje.trim() == 'EL TIEMPO DE PUJA HA TERMINADO')
+                alert ("Su oferta no fue aceptada por que el tiempo de puja termin\u00F3.");
+
+            cargarPujaSinPreferencias($F('idDetCompra'));
+
+        }
+    }
+}
+
+String.prototype.trim = function() {
+return this.replace(/^\s*|\s*$/g,"");
+}
+
+function cargarEstadosActual(mensaje)
+{
+	var oferta =  parseFloat($F('ofertaPuja'));
+	var data = "compra="+$F('idDetCompra')+"&mensaje="+mensaje+"&valor="+oferta+"&id_soli_compra="+$F('idSoliCompra')+"&cod_log=6000";
+  	var clazz = "LogValoresIngresados";
+  	var action = "logPujas";
+  	ajax_call ( data, clazz, action, mostrarOfertas );
+}
+function mostrarOfertas(result,resp){
+    
+}

@@ -1,0 +1,8 @@
+Total messages: 6 (Errors: 6, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/ProcesoContratacion/app/webroot/compras/img/tramite_btn.png:0
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/ProcesoContratacion/app/webroot/compras/img/tooltip.png:0
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/ProcesoContratacion/compras/PC/img/logo-cp.png?v=2025:0
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/ProcesoContratacion/compras/PC/img/logo-ec.png:0
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/ProcesoContratacion/compras/PC/img/li-arrow.png:0
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:0

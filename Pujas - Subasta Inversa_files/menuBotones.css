@@ -1,0 +1,57 @@
+/* CSS Document */
+table#toolbarbotones {
+        margin: 3px 10px;
+}
+
+table#toolbarbotones a.toolbarbotones {
+        color : #808080;
+        text-decoration : none;
+        display: block;
+        border: 1px solid #DDD;
+        width: 55px;
+        padding: 2px 1px 2px 1px;
+}
+table#toolbarbotones a.toolbarbotones:hover {
+        color : #C64934;
+        border: 1px solid #c24733;
+        background-color: #f1e8e6;
+        padding: 3px 0px 1px 2px;
+}
+table#toolbarbotones a.toolbarbotones:active {
+        color : #FF9900;
+}
+table#toolbar {
+        margin: 3px 10px;
+}
+
+table#toolbar a.toolbar {
+        color : #808080;
+        text-decoration : none;
+        display: block;
+        border: 1px solid #DDD;
+        width: 55px;
+        padding: 2px 1px 2px 1px;
+}
+table#toolbar a.toolbar:hover {
+        color : #C64934;
+        border: 1px solid #c24733;
+        background-color: #f1e8e6;
+        padding: 3px 0px 1px 2px;
+}
+table#toolbar a.toolbar:active {
+        color : #FF9900;
+}
+.menudottedlinebotones {
+        /*border-bottom: 1px solid #cccccc;*/
+        /*border-top: 1px solid #ffffff;*/
+        /*background-color: #F1F3F5;*/
+
+}
+
+table.menubarbotones {
+        width: 100%;
+}
+.pathwaybotones {
+        margin-left: 15px;
+}
+

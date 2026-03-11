@@ -1,0 +1,275 @@
+/*
+    Document   : estiloMenu
+    Created on : 03-mar-2010, 13:07:18
+    Author     : aguerrero
+    Description:
+        Purpose of the stylesheet follows.
+*/
+
+/*
+   TODO customize this sample style
+   Syntax recommendation http://www.w3.org/TR/REC-CSS2/
+*/
+
+#tp-cssmenu {
+	margin: 0; /* all lists */
+	padding: 0;
+	float: left;
+    }
+#tp-cssmenu ul {
+	margin: 0; /* all lists */
+	padding: 0;
+}
+#tp-cssmenu li {
+	margin: 0; /* all list items */
+	padding: 0;
+	float: left;
+	display: block;
+	background: #1D1060;	/*CAIW none*/
+	cursor: pointer;
+	position: relative;
+
+}
+#tp-cssmenu li ul {
+	width: 14.9em;
+	position: absolute; /* second-level lists */
+	z-index: 10000; /*99*/
+	height: auto;
+	/* width: 15.9em; */
+}
+#tp-cssmenu li ul ul {
+/*	margin: -1.5em 0 0 14em; */	/* third-and-above-level lists */
+	margin: -2em 0 0 14.9em; 	/* third-and-above-level lists */
+	_margin: -2em 0 0 7.9em; 	/* third-and-above-level lists IE6 Hack*/
+        #margin: -2em 0 0 14.9em; /* IE7 Hack*/
+}
+
+#tp-cssmenu li li {
+	padding: 0 0 0 0;
+	margin: 0;
+	width: 14.9em !important;
+	width: 15.9em;
+}
+
+#tp-cssmenu ul a {
+
+}
+
+#tp-cssmenu li ul {
+	left: -999em; /* using left instead of display to hide menus because display: none isn't read by screen readers */
+}
+
+#tp-cssmenu li:hover ul ul, #tp-cssmenu li:hover ul ul ul,
+#tp-cssmenu li.sfhover ul ul, #tp-cssmenu li.havechildsfhover ul ul, #tp-cssmenu li.havechild-activesfhover ul ul, #tp-cssmenu li.activesfhover ul ul,
+#tp-cssmenu li.sfhover ul ul ul, #tp-cssmenu li.havechildsfhover ul ul ul, #tp-cssmenu li.havechild-activesfhover ul ul ul, #tp-cssmenu li.activesfhover ul ul ul {
+	left: -999em;
+}
+
+/* This "unhides" the sub-menus (left: -999em is what hides them) */
+#tp-cssmenu li:hover ul, #tp-cssmenu li li:hover ul, #tp-cssmenu li li li:hover ul,
+#tp-cssmenu li.sfhover ul, #tp-cssmenu li.havechildsfhover ul, #tp-cssmenu li.havechild-activesfhover ul, #tp-cssmenu li.activesfhover ul,
+#tp-cssmenu li li.sfhover ul, #tp-cssmenu li li.havesubchildsfhover ul, #tp-cssmenu li li.havesubchild-activesfhover ul, #tp-cssmenu li li.activesfhover ul,
+#tp-cssmenu li li li.sfhover ul, #tp-cssmenu li li li.havesubchildsfhover ul, #tp-cssmenu li li li.havesubchild-activesfhover ul, #tp-cssmenu li li li.activesfhover ul {
+	left: auto;
+}
+
+/* STYLING THE MENU
+-----------------------------------*/
+/* 1st level */
+#tp-cssmenu li a {
+	margin: 0;
+	padding: 0 20px;	/*0 20*/
+	display: block;
+	color: #fff; /*#111111*/
+	font-size:11px;
+	font-weight: normal;
+	text-decoration: none;
+	line-height:20px; /* Alto del menu */
+	border-right:1px solid #2683C6;
+	letter-spacing:0.2px;
+
+
+}
+#tp-cssmenu li li a {
+	line-height:15px;   /* Alto Items Menu */
+	border-right:none;
+	color: #1D1060;/* Color de las letras submenu #181867*/
+}
+#tp-cssmenu li.fulltpmenuimages img,
+#tp-cssmenu li.fulltpmenuimagessfhover img,
+#tp-cssmenu li a.fulltpmenuimages,
+#tp-cssmenu li.fulltpmenuimages a,
+#tp-cssmenu li.fulltpmenuimagessfhover a,
+#tp-cssmenu li.tpmenutextandimage  a,
+#tp-cssmenu li.tpmenutextandimagesfhover  a
+{
+	padding:0 20px 0 0;
+	margin:0;
+	line-height:42px;
+	border-right:none;
+	}
+#tp-cssmenu li.tpmenutextandimage li  a,
+#tp-cssmenu li.tpmenutextandimagesfhover  li a {
+	line-height:28px;
+	padding-left:10px;
+	padding-right:0;
+	color:#FFFFFF;
+	}
+
+#tp-cssmenu li.tpmenutextandimage li,
+#tp-cssmenu li.tpmenutextandimagesfhover li {
+padding:0;
+
+
+	}
+#tp-cssmenu li.tpmenutextandimage img,
+#tp-cssmenu li.tpmenutextandimagesfhover img {
+
+	vertical-align:middle;
+
+}
+
+#tp-cssmenu li.fulltpmenuimages ul li a,
+#tp-cssmenu li.fulltpmenuimagessfhover ul li a {
+	padding-left:10px;}
+#tp-cssmenu li.fulltpmenuimages a {
+	padding:0;
+	margin:0;}
+.tpmenutextandimage {}
+.fulltpmenuimageschild {}
+.tpmenutextandimagechild {}
+
+#tp-cssmenu li a.fulltpmenuimages {
+	padding:0;
+	margin:0;}
+
+
+#tp-cssmenu li ul li.active {
+	}
+
+#tp-cssmenu li ul li.parent { background: url(../img/li-arrow.png) center right  no-repeat; } /*CAIW Add sublevel*/
+#tp-cssmenu li ul li.parentsfhover { background: #FFFFFF url(../img/flechader.png) center right  no-repeat; } /*CAIW Add sublevel*/
+
+#tp-cssmenu li.parent a{
+	}
+#tp-cssmenu li.parent a:active {
+	color:#FF0000;}
+#tp-cssmenu li a:hover,
+#tp-cssmenu li a:active,
+#tp-cssmenu li a:focus {
+	color: #E8F19E;
+}
+
+#tp-cssmenu li {
+	margin: 0;
+}
+
+#tp-cssmenu li:hover,
+#tp-cssmenu li.sfhover,
+#tp-cssmenu li.havechildsfhover,
+#tp-cssmenu li.havechild-activesfhover {
+	color:#FF9; background: url(../img/bg-menu-on.png) transparent no-repeat bottom center;
+}
+#tp-cssmenu li:hover a {
+}
+#tp-cssmenu li a.active,
+#tp-cssmenu li a.active:hover,
+#tp-cssmenu li a.active:active,
+#tp-cssmenu li a.active:focus {
+	color: #877D7D;
+}
+
+/* 2nd level and above */
+#tp-cssmenu li ul {
+	border-top: 3px solid #FFC525; /*CAIW linea superior ADD*/
+	background:#AEC5E5; /*Color de fondo submenu con img*/
+	border-left: 1px solid #2683C6; /*#a47a2a*/
+	border-right: 1px solid #2683C6; /*#a47a2a*/
+        
+}
+
+#tp-cssmenu li ul ul {
+	border-top: 1px solid #2683C6; /*#a47a2a*/
+
+}
+
+#tp-cssmenu li ul li,
+#tp-cssmenu li ul li.active {
+	border-bottom: 1px solid #2683C6; /*#a47a2a*/
+	background-color: #AEC5E5; /*Color de fondo submenu*/
+        text-align: left;
+}
+
+#tp-cssmenu li ul a {
+	margin: 0;
+	padding: 5px 10px; /*Ancho submenu */
+	background: none;
+
+	text-transform: none;
+}
+
+#tp-cssmenu li.havesubchild,
+#tp-cssmenu li.havesubchild-active {
+	background: url(../img/bullet.gif) no-repeat 94% 50%;
+}
+
+#tp-cssmenu li ul a:hover,
+#tp-cssmenu li ul a:active,
+#tp-cssmenu li ul a:focus,
+#tp-cssmenu ul li:hover,
+#tp-cssmenu ul li.sfhover,
+#tp-cssmenu ul li.havesubchildsfhover,
+#tp-cssmenu ul li.havesubchild-activesfhover,
+#tp-cssmenu ul ul li:hover,
+#tp-cssmenu ul ul li.sfhover,
+#tp-cssmenu ul ul li.havesubchildsfhover,
+#tp-cssmenu ul ul li.havesubchild-activesfhover {
+	background: #AEC5E5; /*Fondo Submenu hover */
+	color: #FFF; /*Color letras submenu hover #E1E9B5*/
+}
+
+#tp-cssmenu ul li a.active,
+#tp-cssmenu ul li a.active:hover,
+#tp-cssmenu ul li a.active:active,
+#tp-cssmenu ul li a.active:focus {
+	background: none !important;
+
+	font-weight: bold;
+}
+#tp-cssmenu li.active ,
+#tp-cssmenu li.activesfhover:hover {
+background: #FFFFFF url(../img/bottomarrow.gif) center bottom no-repeat;
+}
+#tp-cssmenu li.active a,
+#tp-cssmenu li.active a:hover,
+#tp-cssmenu li.activesfhover a,
+#tp-cssmenu li.activesfhover a:hover
+{
+
+
+/*	border-left: 1px solid #a47a2a;
+	border-right: 1px solid #a47a2a;*/
+}
+#tp-cssmenu li.activesfhover li a,
+#tp-cssmenu li.activesfhover li a:hover {
+	border:none;
+	}
+#tp-cssmenu li.active ul li a:hover
+{
+	background: #83bbd9; /*#ab7b20*/
+}
+#tp-cssmenu li.active ul li a {
+	color:#FF0000; /*FFFFFF*/
+	border:none;
+}
+.colorful {
+	/*background: url(../img/colorful.gif) bottom left repeat-x;
+	height:2px;}*/
+        list-style:none; background:#1D1060; color:#000; display:block; margin:0; padding:0 0 0 20px; height:20px; line-height:25px; font-size:12px; border-bottom:3px solid #FFC525;
+}
+.linea
+{
+	background: url(../img/linea.gif) bottom left repeat-x;
+	height:2px;
+}
+

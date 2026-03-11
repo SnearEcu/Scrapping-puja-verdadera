@@ -1,0 +1,908 @@
+//Formatear valores num�ricos a moneda
+
+function formatoMoneda(num) {
+	num = num.toString().replace(/$|,/g,'');
+	if(isNaN(num))
+		num = "0";
+	sign = (num == (num = Math.abs(num)));
+	num = Math.floor(num*100+0.50000000001);
+	cents = num%100;
+	num = Math.floor(num/100).toString();
+	if(cents < 10)
+		cents = "0" + cents;
+	for (var i = 0; i < Math.floor((num.length-(1+i))/3); i++)
+	
+	num = num.substring(0,num.length-(4*i+3))+','+
+	num.substring(num.length-(4*i+3));
+	return (((sign)?'':'-') + '$' + num + '.' + cents); 
+}
+
+function formatoMoneda4Dec(num) {
+	num = num.toString().replace(/$|,/g,'');
+	if(isNaN(num))
+		num = "0";
+	sign = (num == (num = Math.abs(num)));
+	num = Math.floor(num*10000+0.50000000001);
+	cents = num%10000;
+	num = Math.floor(num/10000).toString();
+	if(cents < 10)
+		cents = "0" + cents;
+	for (var i = 0; i < Math.floor((num.length-(1+i))/3); i++)
+
+	num = num.substring(0,num.length-(4*i+3))+','+
+	num.substring(num.length-(4*i+3));
+	return (((sign)?'':'-') + '$' + num + '.' + cents);
+}
+//Para formato: $1.454.120,15
+function formatoMonedaComa(num) {
+	num = num.toString().replace(/$|,/g,'');
+ 
+	if(isNaN(num))
+		num = "0";
+
+	sign = (num == (num = Math.abs(num)));
+	num = Math.floor(num*100+0.50000000001);
+	cents = num%100;
+	num = Math.floor(num/100).toString();
+	if(cents < 10)
+		cents = "0" + cents;
+	for (var i = 0; i < Math.floor((num.length-(1+i))/3); i++)
+	
+	num = num.substring(0,num.length-(4*i+3))+'.'+
+	num.substring(num.length-(4*i+3));
+	return (((sign)?'':'') + '$' + num + ',' + cents); 
+}
+
+function formato4DecimalesComa(num) {
+	num = num.toString().replace(/$|,/g,'');
+
+	if(isNaN(num))
+		num = "0";
+
+	sign = (num == (num = Math.abs(num)));
+	num = Math.floor(num*100+0.50000000001);
+	cents = num%100;
+	num = Math.floor(num/100).toString();
+	if(cents < 10)
+		cents = "0" + cents;
+	for (var i = 0; i < Math.floor((num.length-(1+i))/3); i++)
+	
+	num = num.substring(0,num.length-(4*i+3))+'.'+
+	num.substring(num.length-(4*i+3));
+	return (((sign)?'':'')  + num + ',' + cents); 
+}
+
+
+function formato4DecimalesPunto(num) {
+	num = num.toString().replace(/$|,/g,'');
+
+	if(isNaN(num))
+		num = "0";
+
+	sign = (num == (num = Math.abs(num)));
+	num = Math.floor(num*100+0.50000000001);
+	cents = num%100;
+	num = Math.floor(num/100).toString();
+	if(cents < 10)
+		cents = "0" + cents;
+	for (var i = 0; i < Math.floor((num.length-(1+i))/3); i++)
+	
+	num = num.substring(0,num.length-(4*i+3))+'.'+
+	num.substring(num.length-(4*i+3));
+	return (((sign)?'':'')  + num + '.' + cents);
+
+	
+}
+//para validar ingreso de monedas con coma: 1000,02
+function solo_moneda_coma(e) 
+{
+    tecla = (document.all) ? e.keyCode : e.which;
+if(tecla==46)tecla=44;
+if (tecla==8) return true;
+    if (tecla==0) return true;
+    patron =/[0-9\,]/;
+    te = String.fromCharCode(tecla);
+    return patron.test(te);
+}
+//para validar el ingreso de texto sin apostrofes
+function sin_apostrofes(e)
+{
+    tecla = (document.all) ? e.keyCode : e.which;
+
+if (tecla==39 || tecla==222) return false;
+else
+    return true;
+}
+//valida expresiones regulares, no permite cracteres especiales 
+// caracteres que permite: A-Za-zs /-/ñÑ1-9(),.:;'
+function validar(e) {
+tecla = (document.all) ? e.keyCode : e.which;
+if (tecla==8) return true;
+patron = /[A-Za-zs -ñÑ1-9(),.:;]/;
+te = String.fromCharCode(tecla);
+return patron.test(te);
+}
+//para validar ingreso de monedas
+function solo_moneda(e) 
+{
+    tecla = (document.all) ? e.keyCode : e.which;
+    if (tecla==8) return true;
+    if (tecla==0) return true;
+    patron =/[0-9\.]/;
+    te = String.fromCharCode(tecla);
+    return patron.test(te);
+}
+//Para obtener variables float con dos decimales
+function dosdecimales (valor)
+{
+	valor = valor*100;
+	valor = Math.floor(valor);
+	valor = valor/100;
+	return valor;
+}
+function cuatrodecimales (valor)
+{
+	valor = valor*10000;
+	valor = Math.floor(valor);
+	valor = valor/10000;
+	return valor;
+}
+function solo_numeros(e) { // 1
+    tecla = (document.all) ? e.keyCode : e.which; // 2
+    if (tecla==8) return true; // 3
+    if (tecla==0) return true; // 3
+    patron =/\d/; // 4
+//	patron =/[A-Za-z\s]/; // 4
+    te = String.fromCharCode(tecla); // 5
+    return patron.test(te); // 6
+}
+function solo_numero_lic(e) 
+{
+    tecla = (document.all) ? e.keyCode : e.which;
+    if (tecla==8) return true;
+    if (tecla==0) return true;
+    patron =/[0-9\.]/;
+    te = String.fromCharCode(tecla);
+    return patron.test(te);
+}
+ var objeto2;
+    function soloDinero(objeto, e){
+              var keynum;
+              var keychar;
+              var numcheck;
+              if(window.event){ /*/ IE*/
+               keynum = e.keyCode;
+             }
+             else if(e.which){ /*/ Netscape/Firefox/Opera/*/
+               keynum = e.which;
+             } 
+             if((keynum>=35 && keynum<=37) ||keynum==8||keynum==9||keynum==46||keynum==39) {
+               return true;
+             }
+             if(keynum==190||keynum==110||(keynum>=95&&keynum<=105)||(keynum>=48&&keynum<=57)){
+               posicion = objeto.value.indexOf('.');
+               if(posicion==-1) {
+                 return true;
+               }else {
+                 if(!(keynum==190||keynum==110)){
+                   objeto2=objeto;
+                   t = setTimeout('cuatroDecimales()',150);
+                   return true;
+                 }else{
+                   objeto2=null;
+                   return false;
+                 }
+               }
+             }else {
+               return false;
+            }
+           }
+
+    function soloDineroDosDecimales(objeto, e){
+              var keynum;
+              var keychar;
+              var numcheck;
+              if(window.event){ /*/ IE*/
+               keynum = e.keyCode;
+             }
+             else if(e.which){ /*/ Netscape/Firefox/Opera/*/
+               keynum = e.which;
+             }
+             if((keynum>=35 && keynum<=37) ||keynum==8||keynum==9||keynum==46||keynum==39) {
+               return true;
+             }
+             if(keynum==190||keynum==110||(keynum>=95&&keynum<=105)||(keynum>=48&&keynum<=57)){
+               posicion = objeto.value.indexOf('.');
+               if(posicion==-1) {
+                 return true;
+               }else {
+                 if(!(keynum==190||keynum==110)){
+                   objeto2=objeto;
+                   t = setTimeout('dosDecimales()',150);
+                   return true;
+                 }else{
+                   objeto2=null;
+                   return false;
+                 }
+               }
+             }else {
+               return false;
+            }
+           }
+
+    function soloDineroCincoDecimales(objeto, e){
+              var keynum;
+              var keychar;
+              var numcheck;
+              if(window.event){ /*/ IE*/
+               keynum = e.keyCode;
+             }
+             else if(e.which){ /*/ Netscape/Firefox/Opera/*/
+               keynum = e.which;
+             }
+             if((keynum>=35 && keynum<=37) ||keynum==8||keynum==9||keynum==46||keynum==39) {
+               return true;
+             }
+             if(keynum==190||keynum==110||(keynum>=95&&keynum<=105)||(keynum>=48&&keynum<=57)){
+               posicion = objeto.value.indexOf('.');
+               if(posicion==-1) {
+                 return true;
+               }else {
+                 if(!(keynum==190||keynum==110)){
+                   objeto2=objeto;
+                   t = setTimeout('cincoDecimales()',150);
+                   return true;
+                 }else{
+                   objeto2=null;
+                   return false;
+                 }
+               }
+             }else {
+               return false;
+            }
+           }
+/**
+ * funcion para validar el ingreso de calificaciones con solo un puinto
+ **/
+    function soloDinerocalf(a, objeto, e){
+        
+              var keynum;
+              var keychar;
+              var numcheck;
+              if(window.event){ /*/ IE*/
+               keynum = e.keyCode;
+             }
+             else if(e.which){ /*/ Netscape/Firefox/Opera/*/
+               keynum = e.which;
+             }
+             if((keynum>=35 && keynum<=37) ||keynum==8||keynum==9||keynum==46||keynum==39) {
+               return true;
+             }
+             
+             if(keynum==190||keynum==110||(keynum>=95&&keynum<=105)||(keynum>=48&&keynum<=57)){
+               posicion = a.indexOf('.');
+               if(posicion==-1) {
+                 return true;
+               }else {
+                 if(!(keynum==190||keynum==110)){
+                   objeto2=objeto;
+                   t = setTimeout('dosDecimales()',150);
+                   return true;
+                 }else{
+                   objeto2=null;
+                   return false;
+                 }
+               }
+             }else {
+               return false;
+            }
+           }
+
+
+function dosDecimales(){
+         var objeto = objeto2;
+          var posicion = objeto.value.indexOf('.');
+          var decimal = 2;
+          if(objeto.value.length - posicion < decimal){
+            objeto.value = objeto.value.substr(0,objeto.value.length-1);
+          }else {
+           objeto.value = objeto.value.substr(0,posicion+decimal+1);
+         }
+         return;
+       }
+
+function cuatroDecimales(){
+         var objeto = objeto2;
+          var posicion = objeto.value.indexOf('.');
+          var decimal = 2;
+          if(objeto.value.length - posicion < decimal){
+            objeto.value = objeto.value.substr(0,objeto.value.length-1);
+          }else {
+           objeto.value = objeto.value.substr(0,posicion+decimal+3);
+         }
+         return;
+       }
+function cincoDecimales(){
+         var objeto = objeto2;
+          var posicion = objeto.value.indexOf('.');
+          var decimal = 2;
+          if(objeto.value.length - posicion < decimal){
+            objeto.value = objeto.value.substr(0,objeto.value.length-1);
+          }else {
+           objeto.value = objeto.value.substr(0,posicion+decimal+4);
+         }
+         return;
+       }
+function soloEnteros(objeto, e){
+           var keynum;
+           var keychar;
+           var numcheck;
+           if(window.event){ /*/ IE*/
+             keynum = e.keyCode;
+           }
+           else if(e.which){ /*/ Netscape/Firefox/Opera/*/
+             keynum = e.which;
+           }
+           if((keynum>=35 && keynum<=37) ||keynum==8||keynum==9||keynum==46||keynum==39) {
+             return true;
+           }
+           if((keynum>=95&&keynum<=105)||(keynum>=48&&keynum<=57)){
+             return true;
+           }else {
+             return false;
+           }
+         }
+
+function soloCodigoCPC (objeto, e){
+           var keynum;
+           var keychar;
+           var numcheck;
+           if(window.event){ /*/ IE*/
+             keynum = e.keyCode;
+           }
+           else if(e.which){ /*/ Netscape/Firefox/Opera/*/
+             keynum = e.which;
+           }
+           if((keynum>=35 && keynum<=37) ||keynum==8||keynum==9||keynum==46||keynum==39) {
+             return true;
+           }
+           if((keynum>=95&&keynum<=105)||(keynum>=48&&keynum<=57)||keynum==190||keynum==110){
+             return true;
+           }else {
+             return false;
+           }
+         }
+
+//Para a�adir eventos cuando no se puede a�adirlos dentro de la programacion php
+function addEvent(elemento,nomevento,funcion,captura)
+{
+  if (elemento.attachEvent)
+  {
+    elemento.attachEvent('on'+nomevento,funcion);
+    return true;
+  }
+  else  
+    if (elemento.addEventListener)
+    {
+      elemento.addEventListener(nomevento,funcion,captura);
+      return true;
+    }
+    else
+      return false;
+}
+
+//Para convertir cadenas a tipos fechas
+function formatoFecha(cadena)
+{
+            var par = cadena.split(' ');
+            dates = par[0].split('-');
+            times = par[1].split(':');
+            anio = dates[0];
+            mes = dates[1]-1;
+            dia = dates[2];
+            hora = times[0];
+            minuto = times[1];
+            segundo = times[2];
+            var fecha = new Date(anio, mes, dia, hora, minuto, segundo);
+	//console.log("mes %s",mes);
+            return fecha;
+
+}
+
+
+//Dar el formato en los campos requeridos
+function mascara(caja)
+{
+	if(parseFloat(caja.value) > 0)
+		caja.value = formatoMonedaComa(caja.value);
+}
+
+
+function f_numeros_decimales(e,val, num)
+{
+var punto;
+var decimal;
+    tecla = (document.all) ? e.keyCode : e.which;
+    if (tecla==8) return true;
+    if (tecla==0) return true;
+    decimal=numeroDecimal(val.value);//verifica numero de decimales
+    if (decimal> num ) return false;
+
+    if (tecla==46 && val.value.indexOf('.')==-1)  return true;
+       patron =/\d/; // 4
+    te = String.fromCharCode(tecla); // 5
+    return patron.test(te); // 6
+}
+
+function numeroDecimal(varTexto)
+{
+	var nuevaCadena;
+	var Total=0;
+	if (varTexto.indexOf('.')!=-1)
+	    {
+		nuevaCadena=varTexto.substring(varTexto.indexOf('.'),varTexto.length);
+		if(nuevaCadena.length>2)
+		    return nuevaCadena.length;
+	    }
+	    return Total;
+
+}
+/**
+ * Funcion para validad el ingreso de numeros
+ * e :evento que sucede cuando presiona presiona una tecla
+ * val: El valor del campo de texto
+ * dec: Numero de decimales que se necesita
+ * Ejemplo: este es un ejempo de la llamada en un onkeypress
+     * onkeypress='return SoloNumerosCantDecimales(event,this,6);'
+ */
+
+function SoloNumerosCantDecimales(e,val,dec)
+{
+var punto;
+var decimal;
+    dec=dec;
+
+    tecla = (document.all) ? e.keyCode : e.which;
+    if (tecla==8) return true;
+    if (tecla==0) return true;
+    decimal=verficaDecimal(val.value,dec);//verifica numero de decimales
+    if (decimal>dec ) return false;
+    if (tecla==46 && val.value.indexOf('.')==-1)  return true;
+       patron =/\d/; // 4
+    te = String.fromCharCode(tecla); // 5
+    return patron.test(te); // 6
+}
+
+function verficaDecimal(varTexto,dec)
+{
+	var nuevaCadena;
+	var Total=0;
+	if (varTexto.indexOf('.')!=-1)
+	    {
+		nuevaCadena=varTexto.substring(varTexto.indexOf('.'),varTexto.length);
+		if(nuevaCadena.length>dec)
+		    return nuevaCadena.length;
+	    }
+	    return Total;
+}
+
+
+
+function verificaCampoAlfanumerico(e,campo)
+{    
+    tecla = (document.all) ? e.keyCode : e.which;
+    
+    if (tecla==8||tecla==32||tecla==13||tecla==0 ||tecla==46 ||tecla==44 || tecla==241|| tecla==209)return true;
+     val = String.fromCharCode(tecla);
+     var RegExPattern = /[0-9-A-z]/g;
+     if ((val.match(RegExPattern)) && (val!='')) {
+         return true;
+     } else {  
+         return false;
+     }
+
+}
+
+function verificaCampoAlfanumericoBID(e,campo)
+{    
+    tecla = (document.all) ? e.keyCode : e.which;
+    
+    if (tecla==8||tecla==32||tecla==13||tecla==0 || tecla==241|| tecla==209|| tecla==47)return true;
+     val = String.fromCharCode(tecla);
+     var RegExPattern = /[0-9-A-z]/g;
+     if ((val.match(RegExPattern)) && (val!='')) {
+         return true;
+     } else {  
+         return false;
+     }
+
+}
+
+function verificaCampoNumerico(e,campo)
+{
+    tecla = (document.all) ? e.keyCode : e.which;
+    if (tecla==8||tecla==32||tecla==13||tecla==0 ||tecla==46 ||tecla==44 || tecla==241|| tecla==209)return true;
+     val = String.fromCharCode(tecla);
+     var RegExPattern = /[0-9]/g;
+     if ((val.match(RegExPattern)) && (val!='')) {
+         return true;
+     } else {
+         return false;
+     }
+
+}
+
+function soloNumeros(e)
+{
+    tecla = (document.all) ? e.keyCode : e.which;
+    if (tecla == 8 || tecla == 0) return true;
+    patron = /(^[0-9]$)/;
+    te = String.fromCharCode(tecla);
+    return patron.test(te);
+}
+
+function validaCajaTexto(objCajaTexto,objContador,tamanioMax){
+
+    detalle = tamanioMax;
+    valorTexto = objCajaTexto.value;
+       var cuentaEnter;
+       var arregloEnter;
+       arregloEnter = valorTexto.split("\n");
+       cuentaEnter = arregloEnter.length;
+         cuentaEnter = cuentaEnter -1;
+
+        totalc = detalle-(valorTexto.length+cuentaEnter);
+        //alert(totalc)
+        if (totalc<=0){
+
+            objCajaTexto.value=valorTexto.substring(0,detalle-1);
+            objContador.value=totalc;
+            //if(objContador.value<=0)
+              // objContador.value=0;
+
+
+        }
+        objContador.value=totalc;
+
+         if(objContador.value<=0)
+               objContador.value=0;
+
+}
+
+function validarSoloLetras(e) {
+    tecla = (document.all) ? e.keyCode : e.which;
+    if (tecla==8) return true;
+    patron = /[A-Za-zs -ñÑ]/;
+    te = String.fromCharCode(tecla);
+    return patron.test(te);
+}
+
+
+/*****************************************************************************
+Código para colocar los indicadores de miles  y decimales mientras se escribe
+Script creado por Tunait!
+
+http://javascript.tunait.com
+tunait@yahoo.com  27/Julio/03
+******************************************************************************/
+/*name: separaMilesDecimales
+ *modificado: Marielisa Peralta V.
+ *Descripcion: no permite el ingreso ni de punto ni de coma
+ *donde: objeto
+ *caracter: caracter ingresado
+ *dec: numero de decimales
+ *Ejemplo: en una llamada onkeyup
+ *      separaMilesDecimales(this,this.value.charAt(this.value.length-1),2)
+ */
+function separaMilesDecimales(donde, caracter, dec) {
+            var decimales = false;
+            if (dec != 0)
+            {decimales = true;}
+
+            pat = /[\*,\+,\(,\),\?,\\,\$,\[,\],\^]/;
+            valor = donde.value;
+            largo = valor.length;
+            crtr = true;
+            if (isNaN(caracter) || pat.test(caracter) == true) {
+                if (pat.test(caracter) == true)
+                {caracter = "\\" + caracter;}
+                carcter = new RegExp(caracter, "g");
+                valor = valor.replace(carcter, "");
+                donde.value = valor;
+                crtr = false;
+            }
+            else {
+                var nums = new Array()
+                cont = 0
+                for (m = 0; m < largo; m++) {
+                    if (valor.charAt(m) == "," || valor.charAt(m) == " " || valor.charAt(m) == ".")
+                    {continue;}
+                    else {
+                        nums[cont] = valor.charAt(m);
+                        cont++;
+                    }
+                }
+            }
+
+            if (decimales == true) {
+                ctdd = eval(1 + dec);
+                nmrs = dec;
+            }
+            else {
+                ctdd = 1;nmrs = 3
+            }
+
+            var cad1 = "", cad2 = "", cad3 = "", tres = 0
+            if (largo > nmrs && crtr == true) {
+                for (k = nums.length - ctdd; k >= 0; k--) {
+                    cad1 = nums[k];
+                    cad2 = cad1 + cad2;
+                    tres++;
+                    if ((tres % 3) == 0) {
+                        if (k != 0) {
+                            cad2 = "," + cad2;
+                        }
+                    }
+                }
+
+                for (dd = dec; dd > 0; dd--) {
+                    cad3 += nums[nums.length - dd];
+                }
+                if (decimales == true && nums.length > dec) {
+                    cad2 += "." + cad3;
+                }
+                else
+                    cad2 += cad3;
+                donde.value = cad2;
+            }
+            donde.focus();
+        }
+
+
+/**
+ * Byron Burbano
+ * 01-03-2012
+ * Funcion para mostrar los caracteres especiales ingresados no permitidos
+ *
+ */
+function ValidaCampos(valor, nombre )
+{
+    //var valor = campo.value;
+    var patron = /[^a-z @A-Z0-9\,\-\_\.\ÁÉÍÓÚÜáéíóúüñ]/g;
+    //patron = /[^0-9]+/;
+    var str = "", str_aux;
+    while((arrayvalores = patron.exec(valor)) != null)
+    {
+        arrayvalores[0] = arrayvalores[0].replace(String.fromCharCode(10), "[Enter]");
+        if (str.indexOf(arrayvalores[0])== -1)  // para caracteres ya reportados
+            str+=arrayvalores[0]+'   ';
+    }
+    if (str != '')
+    {
+        alert('Los siguientes caracteres especial no son permitidos en el campo '+nombre+'\n'+str+'\n y ser\xE1n borrados el momento de guardar la informaci\xF3n.')
+        return false    //no submit
+    }
+    else if(patron.test(valor))
+    {
+        alert('Existen caracteres especial que no son permitidos en el campo '+nombre+'\n ')
+        return false    //no submit
+    } 
+}
+    /**
+     * Funcion que agrega tiempos a una fecha
+     * M: Meses
+     * D: Dias
+     * h: Horas
+     * i: minutos
+     * Autor:Fl 2012-08-03
+     */
+    function addDate(f,cant,tipo)
+    {
+        var fac,hoy;
+        var mes,dia,fecha;
+        f=f.split('-');
+        f=f[1]+'/'+f[2]+'/'+f[0];
+        hoy=new Date(f);        
+         
+         if(tipo=='M')//Para aumentar meses
+              fac=cant*30*24*60*60*1000;//solo obtiene 30 dias calendario
+         if(tipo=='D')//Para aumentar dias
+              fac=cant*24*60*60*1000;         
+          if(tipo=='H')//Para aumentar horas
+              fac=cant*60*60*1000;
+          if(tipo=='i')//Para aumentar minutos
+              fac=cant*1000;         
+        
+        hoy.setTime(hoy.getTime()+fac);    
+        mes=hoy.getMonth()+1;
+        if(mes<=9) mes='0'+mes;
+        dia = hoy.getDate();
+        if(dia<=9) dia='0'+dia;
+        fecha= hoy.getFullYear()+'-'+mes+'-'+dia;
+        
+        return fecha; 
+    }
+
+
+         /*   case 'M' : //agergando Meses
+                    $fechaNueva=date("Y-m-d H:i:s",$time1+($cant*(60*60)));
+            break;
+            case 'D' : //Agregando dias
+                    $fechaNueva=date("Y-m-d H:i:s", $time1+($cant*60*60*24));
+            break;
+
+            case 'H' : //Agregando Horas
+                    $fechaNueva=date("Y-m-d H:i:s", $time1+($cant*(60*60)));
+            break;
+            case 'i' : //Agregando minutos
+                    $fechaNueva=date("Y-m-d H:i:s", $time1+($cant*60));*/
+    /**
+     * Funcion que permite tener una altura automatica en un Iframe
+     * M: Meses
+     * Autor:Andres Guerrero 2012-09-21
+     */
+    function cargarIframe(theURL) {
+document.getElementById("mainContent").src=theURL;
+}
+// resizes Iframe according to content
+function alturaAutomaticaIframe(obj){
+docHeight = mainContent.document.body.scrollHeight
+obj.style.height = docHeight + 'px'
+}
+
+//Agregado rcoronel  12-04-2012 (ponerdecimales)
+function ponerdecimales(numero)
+{
+    numero = String(numero); //Aquí convertimos a String el parámetro
+    if(numero.indexOf(".")==-1)  {numero += ".00";} else {
+       if(numero.indexOf(".") == numero.length - 2) {numero += "0";}
+    }
+    return numero;
+}
+
+function validaRuc()
+{
+    loaderConcurso(true);
+    var ruc = document.frmRuc.ruc.value;
+    var caracteres = ruc.length;
+    if(caracteres<13 || caracteres>15)
+    {
+        loaderConcurso(false);
+        alert("El número de caracteres no puede ser menor a 13 ni mayor a 15");
+        return false;
+    }
+    else
+    {
+        var data = "ruc="+ruc;
+        var clazz = "ConsultaSoliCompra";
+        var action = "consultaDatosEntidadAjax";
+        ajax_call(data, clazz, action, comprobarExisteRuc);
+    }
+}
+
+function comprobarExisteRuc(result, resp)
+{
+    if(result != "")
+    {
+        if(result > 0)
+        {
+            var ruc = document.frmRuc.ruc.value;
+            var data = "ruc="+ruc;
+            var clazz = "TcnsEntidad";
+            var action = "buscarRegistroAjax";
+            ajax_call(data, clazz, action, comprobarRegistroConcurso);
+        }
+        else if(result == 0)
+        {
+            loaderConcurso(false);
+            alert ("El RUC ingresado no corresponde a una Entidad Contratante registrada en el SOCE, favor intente nuevamente...");
+            return false;
+        }
+        else
+        {
+            loaderConcurso(false);
+            alert ("Error al consultar RUC...");
+            return false;
+        }
+    }	
+}
+
+function comprobarRegistroConcurso(result, resp)
+{
+    if(result != "")
+    {
+        var ruc = document.frmRuc.ruc.value;
+        if(result == 0)
+        {
+            var data = "ruc="+ruc;
+            var clazz = "AdquisicionDetalle";
+            var action = "consultaPACCedula";
+            ajax_call(data, clazz, action, validaPACCero);
+        }
+        else if(result > 0)
+        {
+            loaderConcurso(false);
+            alert ("La entidad con RUC " + ruc + " ya se encuentra registrada en el concurso...");
+            return false;
+        }
+        else
+        {
+            loaderConcurso(false);
+            alert ("Error al consultar registro...");
+            return false;
+        }
+    }	
+}
+
+function validaPACCero(result, resp)
+{
+    if(result != "")
+    {
+        if(result > 0)
+        {
+            document.frmRuc.submit();
+        }
+        else if(result == 0)
+        {
+            loaderConcurso(false);
+            alert ("El número de RUC ingresado no cuenta con el Plan Anual de Contratación 2013. Por favor verificar su número de RUC...");	
+        }
+        else
+        {
+            loaderConcurso(false);
+            alert ("Error al consultar registro...");	
+        }
+    }	
+}
+
+function loaderConcurso(mostrar)
+{
+    if (mostrar)
+    {
+        texto = '<img src="../img/loader.gif"/>';
+        $('#btn_ingresar').attr('disabled', true);
+        $('#btn_ingresar').attr('value', 'Espere...');
+        $('#loadingConcurso').html(texto);
+    }
+    else
+    {
+        $('#btn_ingresar').attr('disabled', false);
+        $('#btn_ingresar').attr('value', 'Ingresar');
+        $('#loadingConcurso').html('');
+    }    
+}
+
+function verificaPasaporteCedula(e)
+{    
+    tecla = e.keyCode;    
+    if (tecla==8||tecla==32||tecla==13||tecla==0 || tecla==241|| tecla==209)return true;
+     val = String.fromCharCode(tecla);
+     var RegExPattern = /^[A-Za-z-\d\s]*$/;
+     if ((val.match(RegExPattern)) && (val!='')) {
+         return true;
+     } else {  
+         return false;
+     }
+
+}
+
+function validateCaracterTextArea(campo) {
+    var largo = campo.length;
+    var i;
+    var ch;
+    
+    for (i=0;i<largo;i++) {
+        ch=campo.substr(i,1);
+        if (!(ch>='a'&&ch<='z'||ch>='A'&&ch<='Z' ||ch>='0'&&ch<='9' || ch==' ' || ch=='-' || ch==':' 
+                || ch==';' || ch=='(' || ch==')' ||ch=='.' ||ch==',' || ch=='%' || ch=='*' || ch=='_'
+                || ch== '\u00e1' || ch== '\u00e9' || ch== '\u00ed'
+                || ch== '\u00f3' || ch== '\u00fa' || ch== '\u00c1' || ch== '\u00c9' || ch== '\u00cd' || ch== '\u00d3' || ch== '\u00da'
+                || ch== '\u00F1' || ch=='\u00D1'
+                || ch== '\n'
+           )){
+            return false;
+        }
+    }    
+    return true;
+}
+

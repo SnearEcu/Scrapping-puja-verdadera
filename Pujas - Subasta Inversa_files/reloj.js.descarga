@@ -1,0 +1,34 @@
+var meses = new Array('Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre');
+var dias_semana = new Array('Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado');
+var hhh,mmm,sss,ddd,mm,yyy,capa;
+
+function refres(){
+H2 = new Date(yyy,mm,ddd,hhh,mmm,sss+60);
+hhh = H2.getHours();
+mmm = H2.getMinutes();
+sss = H2.getSeconds();
+years = H2.getFullYear();
+mes = H2.getMonth();
+days = H2.getDay();
+dates = H2.getDate();
+mm2 = (mmm<10) ? "0" + mmm : mmm;
+hh2 = (hhh<10) ? "0" + hhh : hhh;
+dats=dias_semana[days]+' '+dates+' de '+meses[mes]+' del '+ years+' '+hh2+':'+mm2
+window.document.getElementById(capa).innerHTML = dats;
+ahora = new Date();
+}
+function sigueNad(servertimestring1,divObj)
+{
+   hhh = servertimestring1.getHours();
+   mmm = servertimestring1.getMinutes();
+   sss = servertimestring1.getSeconds();
+   ddd = servertimestring1.getDate();
+   mm = servertimestring1.getMonth();
+   yyy = servertimestring1.getFullYear();
+   days = servertimestring1.getDay();
+   mm2 = (mmm<10) ? "0" + mmm : mmm;
+   hh2 = (hhh<10) ? "0" + hhh : hhh;
+   capa = divObj;
+   window.document.getElementById(capa).innerHTML=dias_semana[days]+' '+ddd+' de '+meses[mm]+' de '+yyy+" | "+hh2+":"+mm2;
+   id=setInterval("refres()",60000)
+}

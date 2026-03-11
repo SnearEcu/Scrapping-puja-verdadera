@@ -1,0 +1,327 @@
+var puja,cont=0,idDetCom;
+var esBid1;
+function cargarListas(idDetCompra, esBid){
+    esBid1 = esBid;
+    var data = "idDetCompra="+idDetCompra+"&decValor=2";
+    var clazz = "Puja";
+    var action = "detalleListarPujasN";
+    idDetCom = idDetCompra;
+    ajax_call ( data, clazz, action, mostrarPujas );
+}
+function mostrarPujas(result,resp){
+    var res='';
+    var i;
+    if(resp != "") {
+	cabecera = '';
+	columna = '';
+	result.each( function(numero){
+	    numProv = numero.Proveedor.num;
+	    cabecera+= nuevaCabecera(numProv);
+	    columna+= nuevaCelda(numProv);
+	    i = 1;
+	    numero.Proveedor.det.each( function(deta){
+		columna+=nuevoDiv(deta.valor, deta.fecha, i, numProv);
+		i++;cont++;
+	    });
+	    columna+=cerrarCelda();
+	});
+    }
+    res = abrirTabla();
+    res+=nuevaFila();
+    res+=cabecera;
+    res+=cerrarFila();
+    res+=nuevaFila();
+    res+=columna;
+    res+=cerrarFila();
+    listarPujaActual();
+    puja = setInterval("listarPujaActual()",2000);
+    $('tablaPuja').innerHTML = res;
+}
+function listarPujaActual(){
+    var data = "idDetCompra="+idDetCom+"&cont="+cont+"&decValor=2";
+    var clazz = "Puja";
+    var action = "detalleListarPujasActualN";
+    ajax_call ( data, clazz, action, actualizarPujas );
+}
+function actualizarPujas(result,resp){
+    var mensaje = true;
+    var tipo = false;
+    var detalle;
+    resCon=result.con;
+    if(resCon=='t'){
+	reultDatos=result.dat;
+	reultDatos.each( function(numero){
+	    numProv = numero.Proveedor.num;
+	    $('tep').innerHTML = numero.Proveedor.rel;
+	    tipo = true;
+	    if(numProv.search("-") != -1){
+		numProv = numProv.substr(1);
+		mensaje = false;
+	    }
+	    detalle=numero.Proveedor.det;
+	    if(detalle)
+		nuevoDivN(detalle.valor, detalle.fecha,numProv.trim());
+	    primerValor(numProv.trim());
+	});
+	if(!mensaje){
+	    clearInterval(puja);
+	    $('tep').innerHTML = '&iexcl;El tiempo de puja ha terminado!';
+	    $('ofertaPuja').readonly='readonly';
+	    return false;
+	}else
+	cargarPuja1(1,esBid1);
+    }
+    else
+	$('tep').innerHTML = 'Existe problemas con su sesión por favor vuelva a ingresar al sistema.';
+}
+
+//Mantis 2758 - Puja Ciega
+function cargarListasSinPreferencias(idDetCompra, esBid){
+    esBid1 = esBid;
+    var data = "idDetCompra="+idDetCompra+"&decValor=2";
+    var clazz = "Puja";
+    var action = "detalleListarPujasN";
+    idDetCom = idDetCompra;
+    ajax_call ( data, clazz, action, mostrarPujasSinPreferencias );
+}
+function mostrarPujasSinPreferencias(result,resp){
+    var res='';
+    var i;
+    if(resp != "") {
+	cabecera = '';
+	columna = '';
+	result.each( function(numero){
+	    numProv = numero.Proveedor.num;
+	    cabecera+= nuevaCabecera(numProv);
+	    columna+= nuevaCelda(numProv);
+	    i = 1;
+	    numero.Proveedor.det.each( function(deta){
+		columna+=nuevoDiv(deta.valor, deta.fecha, i, numProv);
+		i++;cont++;
+	    });
+	    columna+=cerrarCelda();
+	});
+    }
+    res = abrirTabla();
+    res+=nuevaFila();
+    res+=cabecera;
+    res+=cerrarFila();
+    res+=nuevaFila();
+    res+=columna;
+    res+=cerrarFila();
+    listarPujaActual();
+    puja = setInterval("listarPujaActualSinPreferencias()",2000);
+    $('tablaPuja').innerHTML = res;
+}
+function listarPujaActualSinPreferencias(){
+    var data = "idDetCompra="+idDetCom+"&cont="+cont+"&decValor=2";
+    var clazz = "Puja";
+    var action = "detalleListarPujasActualN";
+    ajax_call ( data, clazz, action, actualizarPujasSinPreferencias );
+}
+function actualizarPujasSinPreferencias(result,resp){
+    var mensaje = true;
+    var tipo = false;
+    var detalle;
+    resCon=result.con;
+    if(resCon=='t'){
+	reultDatos=result.dat;
+	reultDatos.each( function(numero){
+	    numProv = numero.Proveedor.num;
+	    $('tep').innerHTML = numero.Proveedor.rel;
+	    tipo = true;
+	    if(numProv.search("-") != -1){
+		numProv = numProv.substr(1);
+		mensaje = false;
+	    }
+	    detalle=numero.Proveedor.det;
+	    if(detalle)
+		nuevoDivN(detalle.valor, detalle.fecha,numProv.trim());
+	    primerValor(numProv.trim());
+	});
+	if(!mensaje){
+	    clearInterval(puja);
+	    $('tep').innerHTML = '&iexcl;El tiempo de puja ha terminado!';
+	    $('ofertaPuja').readonly='readonly';
+	    return false;
+	}else
+	cargarPujaSinPreferencias1(1,esBid1);
+    }
+    else
+	$('tep').innerHTML = 'Existe problemas con su sesión por favor vuelva a ingresar al sistema.';
+}
+
+/**
+ * @author Javier Riofrio
+ * @param {type} idSoliCompra
+ * @param {type} esBid
+ * @returns {undefined}
+ */
+function cargarPujaSinPreferencias1(idSoliCompra, esBid)
+{
+    idSoliCompra=$F('idSoliCompra');
+    var data = "idSoliCompra="+idSoliCompra+"&numDec=2"+"&esBid="+esBid;
+  	var clazz = "Puja";
+  	var action = "estadoPujaSinPreferencias";
+  	ajax_call ( data, clazz, action, ultimaPujaRegSinPreferencias1 );
+}
+
+/**
+ * 
+ * @param {type} respuesta
+ * @returns {undefined}
+ */
+function ultimaPujaRegSinPreferencias1(result,resp)
+{
+    //alert(result['men']) ;
+    if(result != ""){
+		if(result['tipo'] != 'C'){
+			$('oferta').innerHTML = result['valorPuja'];
+			 puj_actual = result['valorPuja'];
+        }
+
+        menPrin = result['men'];
+        menSemf = result['img'];
+        if(menPrin.indexOf('|')!=-1){
+
+            mens = menPrin.split('|');
+
+	    mensx = mens[1].replace("USD", "");
+	    mensx = mensx.replace(/,/gi, "");
+
+	    variaOf=$F('variacion');
+	    variaOf=variaOf.replace("USD", "");
+	    variaOf=variaOf.replace(/,/gi, "");
+
+	    puja=puj_actual.replace("USD", "");
+	    puja=puja.replace(/,/gi, "");
+
+
+            valor = parseFloat(mensx);
+           // puja =  (puj_actual);
+            variacion = parseFloat(variaOf);
+            valD = (valor <= puja-variacion)? valor : puja-variacion;
+            menPrin = mens[0]+valD+mens[2];
+        }
+        
+        $('estado').innerHTML = menPrin;
+        $('ImgSemaforo').innerHTML = menSemf;
+        
+        if(estadoP !='' && menPrin.lastIndexOf("preferencia") >= 0)
+            alert('Su oferta fue aceptada, pero a\u00fan '+menPrin);
+            estadoP = '';
+	}
+	//cargarEstadosActual( menPrin);
+}
+
+
+function primerValor(num){
+    td = $('pro'+num);
+    id1 = primerDiv(td, 0);
+    id2 = primerDiv(td, 1);
+    $(id1).className = 'primero1';
+    $(id2).className = 'primero2';
+}
+function nuevoDivN(valor, fecha, prov){
+    cont++;
+    td = $('pro'+prov);
+    id1 = primerDiv(td, 0);
+    id2 = primerDiv(td, 1);
+    cambiarClase(id1, id2);
+    divf = document.createElement('div');
+    divf.id = 'val'+prov+'_'+cont;
+    divf.innerHTML = 'Hora: '+fecha;
+    divf.className = 'div2';
+    td.appendChild(divf);
+    td.insertBefore(divf,td.firstChild);
+    divV = document.createElement('div');
+    divV.innerHTML = valor;
+    divV.className = 'div1';
+    divV.id = 'fec'+prov+'_'+cont;
+    td.appendChild(divV);
+    td.insertBefore(divV,td.firstChild);
+}
+function cambiarClase(div1, div2){
+    $(div1).className = 'div1';
+    $(div2).className = 'div2';
+}
+function primerDiv(contenedor, op){
+    for (i=0; divs = contenedor.getElementsByTagName('div')[i]; i++){
+	if(op == 0)
+	    if(i == 0)
+		return divs.id;
+	if(op == 1)
+	    if(i == 1)
+	    return divs.id;
+    }
+    return false
+}
+function abrirTabla(){
+   return '<table width="100%" border="0">\n';
+}
+function cerrarTabla(){
+	return '</table>';
+}
+function nuevoDiv(valor, fecha, num, prov){
+    if(parseInt(num) == 1){
+	class1 = 'primero1';
+	class2 = 'primero2';
+    }
+    else {
+	class1 = 'div1';
+	class2 = 'div2';
+    }
+    return '<div class="'+class1+'" id="val'+prov+'_'+num+'">'+valor+'</div><div class="'+class2+'" id="fec'+prov+'_'+num+'">Hora: '+fecha+'</div>';
+}
+function nuevaCelda(num){
+    return '<td valign="top" align="center" id="pro'+num+'">\n';
+}
+function nuevaFila(){
+    return '<tr>\n';
+}
+function cerrarFila(){
+    return '</tr>\n';
+}
+function cerrarCelda(){
+    return '</td>\n';
+}
+function nuevaCabecera(numero){
+    return '<td align="left" id="fondoth">Proveedor' + numero + '</td>\n';
+}
+function nuevaCabeceraResumen(numero){
+    return '<td align="left" id="fondoth">' + numero + '</td>\n';
+}
+function cargarPuja1(id, esBid){
+    idSoliCompra=$F('idSoliCompra');
+    var data = "idSoliCompra="+idSoliCompra+"&numDec=2"+"&esBid="+esBid;
+    var clazz = "Puja";
+    var action = "estadoPujaPreferenciaNacionalExtrajero";
+    ajax_call ( data, clazz, action, ultimaPujaReg1 );
+}
+function ultimaPujaReg1(result,resp){
+    if(result != ""){
+	if(result['tipo'] != 'C'){
+	    $('oferta').innerHTML = result['valorPuja'];
+	    puj_actual = result['valorPuja'];
+	}
+	menPrin = result['men'];
+	if(menPrin.indexOf('|')!=-1){
+	    mens = menPrin.split('|');
+	    mensx = mens[1].replace("USD", "");
+	    mensx = mensx.replace(/,/gi, "");
+	    variaOf=$F('variacion');
+	    variaOf=variaOf.replace("USD", "");
+	    variaOf=variaOf.replace(/,/gi, "");
+	    puja=puj_actual.replace("USD", "");
+	    puja=puja.replace(/,/gi, "");
+	    valor = parseFloat(mensx);
+	    variacion = parseFloat(variaOf);
+	    valD = (valor <= puja-variacion)? valor : puja-variacion;
+	    menPrin = mens[0]+valD+mens[2];
+	}
+	$('estado').innerHTML = menPrin;
+	if(estadoP !='' && menPrin.lastIndexOf("preferencia") >= 0)
+	    alert('Su oferta fue aceptada, pero a\u00fan '+menPrin);
+	estadoP = '';
+    }
+}

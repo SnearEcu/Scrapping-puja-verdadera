@@ -1,0 +1,331 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - heading "Sistema Oficial de Contratación Pública" [level=1] [ref=e5]
+    - generic:
+      - generic:
+        - list [ref=e6]:
+          - listitem [ref=e7]
+        - list [ref=e8]:
+          - listitem [ref=e9]: "RUC: 1091719203001"
+          - listitem [ref=e10]: "Empresa: MACROEQUIPOS CIA LTDA"
+          - listitem [ref=e11]: "Usuario: macroequipos"
+          - listitem [ref=e12]:
+            - generic [ref=e13]:
+              - text: "["
+              - link "Cerrar Sesión" [ref=e14] [cursor=pointer]:
+                - /url: https://www.compraspublicas.gob.ec/ProcesoContratacion/app/webroot/compras/exe/logout_exe.php
+              - text: "]"
+    - list [ref=e17]:
+      - listitem [ref=e18] [cursor=pointer]:
+        - link "Inicio" [ref=e19]:
+          - /url: javascript:void(0);
+        - list [ref=e20]:
+          - listitem [ref=e21]:
+            - link "Principal" [ref=e22]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/home.cpe
+      - listitem [ref=e23] [cursor=pointer]:
+        - link "Datos Generales" [ref=e24]:
+          - /url: javascript:void(0);
+        - list [ref=e25]:
+          - listitem [ref=e26]:
+            - link "Resumen General" [ref=e27]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/resumenEmpresa.cpe
+          - listitem [ref=e28]:
+            - link "Datos de la empresa" [ref=e29]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/informacionEmpresa.cpe
+          - listitem [ref=e30]:
+            - link "Info Usuario" [ref=e31]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/informacionGeneral.cpe
+          - listitem [ref=e32]:
+            - link "Mi CPC" [ref=e33]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/informacionCPC.cpe
+          - listitem [ref=e34]:
+            - link "Gremios afiliados" [ref=e35]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/gremiosAfiliado.cpe
+          - listitem [ref=e36]:
+            - link "Imprimir RUP" [ref=e37]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/imprimirRup.cpe
+      - listitem [ref=e38] [cursor=pointer]:
+        - link "Consultar" [ref=e39]:
+          - /url: javascript:void(0);
+        - list [ref=e40]:
+          - listitem [ref=e41]:
+            - link "Invitaciones recibidas" [ref=e42]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/IV/ReporteInvitacionesProveedor.cpe
+          - listitem [ref=e43]:
+            - link "Proceso de contratación" [ref=e44]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/PC/buscarProceso.cpe
+          - listitem [ref=e45]:
+            - link "Mis procesos" [ref=e46]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/PC/buscarProceso.cpe?trx=50007
+          - listitem [ref=e47]:
+            - link "CPC" [ref=e48]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/buscarComProducto.cpe
+          - listitem [ref=e49]:
+            - link "PAC" [ref=e50]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/PC/buscarPACe.cpe
+          - listitem [ref=e51]:
+            - link "Consultar Estado Proveedor" [ref=e52]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/FrmEmpEstadoProveedor.cpe
+          - listitem [ref=e53]:
+            - link "RSS - Sindicación Realmente Simple" [ref=e54]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EP/BusquedaRSS.cpe
+          - listitem [ref=e55]:
+            - link "CPC x CIIU" [ref=e56]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/RP/FrmRPCpcXCiiu.cpe
+          - listitem [ref=e57]:
+            - link "Régimen Especial" [ref=e58]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/PC/buscarProcesoRE.cpe?op=R
+          - listitem [ref=e59]:
+            - link "Licitación Corporativa" [ref=e60]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/LC/FrmLCListado.cpe
+          - listitem [ref=e61]:
+            - link "Procedimientos Especiales" [ref=e62]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/PC/buscarProcesoRE.cpe?op=P
+          - listitem [ref=e63]:
+            - link "Necesidades de Contratación y Recepción de Proformas" [ref=e64]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/NCO/FrmNCOListado.cpe
+          - listitem [ref=e65]:
+            - link "Convenio de Pago u Otro Instrumento Jurídico" [ref=e66]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/CPA/FrmCPABusqueda.cpe
+      - listitem [ref=e67] [cursor=pointer]:
+        - link "Administración" [ref=e68]:
+          - /url: javascript:void(0);
+        - list [ref=e69]:
+          - listitem [ref=e70]:
+            - link "Usuarios" [ref=e71]:
+              - /url: javascript:;
+            - list [ref=e72]:
+              - listitem [ref=e73]:
+                - link "Crear usuario" [ref=e74]:
+                  - /url: http://localhost:3000/ProcesoContratacion/compras/EP/informacionUsuario.cpe
+              - listitem [ref=e75]:
+                - link "Reseteo Contraseña" [ref=e76]:
+                  - /url: http://localhost:3000/ProcesoContratacion/compras/US/reseteoContrasenia.cpe
+              - listitem [ref=e77]:
+                - link "Cambio de Usuario Administrador" [ref=e78]:
+                  - /url: http://localhost:3000/ProcesoContratacion/compras/GAD/FrmGADGestorAdministrador.cpe
+          - listitem [ref=e79]:
+            - link "Contactos" [ref=e80]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/EX/Contactos_exe.cpe
+      - listitem [ref=e81] [cursor=pointer]:
+        - link "Mi Catálogo" [ref=e82]:
+          - /url: javascript:void(0);
+        - list [ref=e83]:
+          - listitem [ref=e84]:
+            - link "Convenios Adjudicados" [ref=e85]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/CT/reportes/RptBienAdjudicado.cpe
+          - listitem [ref=e86]:
+            - link "Catálogo Electrónico" [ref=e87]:
+              - /url: https://catalogoelectronico.compraspublicas.gob.ec/entrar
+      - listitem [ref=e88] [cursor=pointer]:
+        - link "Reclamos" [ref=e89]:
+          - /url: javascript:void(0);
+        - list [ref=e90]:
+          - listitem [ref=e91]:
+            - link "Crear Reclamos" [ref=e92]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/RC/FrmReclamos.cpe
+          - listitem [ref=e93]:
+            - link "Consultar estado del Reclamo" [ref=e94]:
+              - /url: http://localhost:3000/ProcesoContratacion/compras/RC/FrmEstadoReclamos.cpe
+    - generic [ref=e96]: »Puja del Proceso de Contratación
+    - generic [ref=e98]:
+      - table [ref=e99]:
+        - rowgroup [ref=e100]:
+          - row [ref=e101]:
+            - cell [ref=e102]
+      - table
+      - generic [ref=e103]:
+        - button "Regresar" [ref=e104] [cursor=pointer]:
+          - img [ref=e105]
+          - text: Regresar
+        - table [ref=e106]:
+          - rowgroup [ref=e107]:
+            - row [ref=e108]:
+              - cell [ref=e109]
+            - row "Proceso de Contratación" [ref=e110]:
+              - cell "Proceso de Contratación" [ref=e111]
+            - row [ref=e112]:
+              - cell [ref=e113]
+            - row "Entidad Contratante" [ref=e114]:
+              - cell [ref=e115]
+              - cell "Entidad Contratante" [ref=e116]
+              - cell [ref=e117]
+            - row "Objeto de Proceso de Contratación ADQUISICIÓN DE BIDONES PARA LOS DIFERENTES PLANES DE MANEJO DE PÀRAMOS EN CONVENIO CON EL H. GOBIERNO PROVINCIAL DE TUNGURAHUA" [ref=e118]:
+              - cell [ref=e119]
+              - cell "Objeto de Proceso de Contratación" [ref=e120]
+              - cell "ADQUISICIÓN DE BIDONES PARA LOS DIFERENTES PLANES DE MANEJO DE PÀRAMOS EN CONVENIO CON EL H. GOBIERNO PROVINCIAL DE TUNGURAHUA" [ref=e121]
+            - row "Código SIE-HGPT-2025-018" [ref=e122]:
+              - cell [ref=e123]
+              - cell "Código" [ref=e124]
+              - cell "SIE-HGPT-2025-018" [ref=e125]
+        - table [ref=e126]:
+          - rowgroup [ref=e127]:
+            - row [ref=e128]:
+              - cell [ref=e129]
+            - row "Ingreso de Pujas" [ref=e130]:
+              - cell "Ingreso de Pujas" [ref=e131]
+            - row [ref=e132]:
+              - cell [ref=e133]
+            - 'row "Su última oferta fue: USD 168,406.74 Su última puja ingresada." [ref=e134]':
+              - rowheader [ref=e135]
+              - rowheader "Su última oferta fue:" [ref=e136]
+              - rowheader "USD 168,406.74" [ref=e137]:
+                - generic [ref=e138]: USD 168,406.74
+              - rowheader "Su última puja ingresada." [ref=e139]
+            - 'row "Estado actual clic aqui: Existe una mejor oferta económica que la de su representada Clic en \"clic aquí\" para actualizar su estado" [ref=e140]':
+              - rowheader [ref=e141]
+              - rowheader "Estado actual clic aqui:" [ref=e142]:
+                - generic [ref=e143]:
+                  - text: Estado actual
+                  - link "clic aqui" [ref=e144] [cursor=pointer]:
+                    - /url: http://localhost:3000/ProcesoContratacion/compras/PC/ProcesoPujasSubastaN.cpe?idSoliCompra=Hs-oKhhHIyCIUq-l0i1JLTPPeAuqLbjMM-rVLdsjAiY,#
+                  - text: ":"
+              - rowheader [ref=e145]:
+                - img [ref=e147]
+              - rowheader "Existe una mejor oferta económica que la de su representada" [ref=e148]:
+                - generic [ref=e150]: Existe una mejor oferta económica que la de su representada
+              - cell "Clic en \"clic aquí\" para actualizar su estado" [ref=e151]
+            - 'row "Valor de la Oferta: $ Enviar Oferta Ingrese su oferta enconómica y clic en Enviar oferta." [ref=e152]':
+              - rowheader [ref=e153]
+              - 'rowheader "Valor de la Oferta: $" [ref=e154]'
+              - rowheader [ref=e155]:
+                - textbox [ref=e156]
+              - rowheader "Enviar Oferta" [ref=e157]:
+                - generic [ref=e158] [cursor=pointer]:
+                  - img [ref=e159]
+                  - text: Enviar Oferta
+              - cell "Ingrese su oferta enconómica y clic en Enviar oferta." [ref=e160]
+            - 'row "Fecha fin de puja: 2025-10-13 14:30:00 Fecha en que finaliza la puja" [ref=e161]':
+              - rowheader [ref=e162]
+              - rowheader "Fecha fin de puja:" [ref=e163]
+              - rowheader "2025-10-13 14:30:00" [ref=e164]:
+                - strong [ref=e165]: 2025-10-13 14:30:00
+              - cell "Fecha en que finaliza la puja" [ref=e166]
+            - 'row "Variación mínima de la Oferta durante la Puja 1.00%; Tipo Variación: Precio total; Variación entre pujas $1,684.20 Porcentaje y tipo de variación entre pujas." [ref=e167]':
+              - rowheader [ref=e168]
+              - rowheader "Variación mínima de la Oferta durante la Puja" [ref=e169]
+              - 'rowheader "1.00%; Tipo Variación: Precio total; Variación entre pujas $1,684.20" [ref=e170]':
+                - text: 1.00%;
+                - text: "Tipo Variación: Precio total;"
+                - text: Variación entre pujas $1,684.20
+              - cell "Porcentaje y tipo de variación entre pujas." [ref=e171]
+      - generic [ref=e172]: 2025-10-13 14:02:23
+      - table [ref=e173]:
+        - rowgroup [ref=e174]:
+          - row [ref=e175]:
+            - cell [ref=e176]:
+              - table:
+                - rowgroup:
+                  - row
+          - row "Detalle del Proceso de Contratación" [ref=e177]:
+            - cell "Detalle del Proceso de Contratación" [ref=e178]
+          - row [ref=e179]:
+            - cell [ref=e180]
+          - row "Tipo de Compra bien" [ref=e181]:
+            - cell [ref=e182]
+            - cell "Tipo de Compra" [ref=e183]
+            - cell "bien" [ref=e184]
+          - row "Tipo de Contratación Subasta Inversa Electrónica" [ref=e185]:
+            - cell [ref=e186]
+            - cell "Tipo de Contratación" [ref=e187]
+            - cell "Subasta Inversa Electrónica" [ref=e188]
+          - 'row "Forma de Pago Anticipo: 50%; Solicitud Contra Entrega:50.00%; Detalle de Pago:" [ref=e189]':
+            - cell [ref=e190]
+            - cell "Forma de Pago" [ref=e191]
+            - 'cell "Anticipo: 50%; Solicitud Contra Entrega:50.00%; Detalle de Pago:" [ref=e192]':
+              - text: "Anticipo: 50%;"
+              - text: Solicitud Contra Entrega:50.00%;
+              - text: "Detalle de Pago:"
+          - row "Plazo de Entrega 90 días" [ref=e193]:
+            - cell [ref=e194]
+            - cell "Plazo de Entrega" [ref=e195]
+            - cell "90 días" [ref=e196]
+          - row "Vigencia de Oferta 90 días" [ref=e197]:
+            - cell [ref=e198]
+            - cell "Vigencia de Oferta" [ref=e199]
+            - cell "90 días" [ref=e200]
+          - row "Correo electrónico de Preguntas orlando.moreta@tungurahua.gob.ec" [ref=e201]:
+            - cell [ref=e202]
+            - cell "Correo electrónico de Preguntas" [ref=e203]
+            - cell "orlando.moreta@tungurahua.gob.ec" [ref=e204]
+          - row "Estado del Proceso Puja" [ref=e205]:
+            - cell [ref=e206]
+            - cell "Estado del Proceso" [ref=e207]
+            - cell "Puja" [ref=e208]
+          - row "Descripción ADQUISICIÓN DE BIDONES PARA LOS DIFERENTES PLANES DE MANEJO DE PÀRAMOS EN CONVENIO CON EL H. GOBIERNO PROVINCIAL DE TUNGURAHUA" [ref=e209]:
+            - cell [ref=e210]
+            - cell "Descripción" [ref=e211]
+            - cell "ADQUISICIÓN DE BIDONES PARA LOS DIFERENTES PLANES DE MANEJO DE PÀRAMOS EN CONVENIO CON EL H. GOBIERNO PROVINCIAL DE TUNGURAHUA" [ref=e212]
+          - 'row "Variación mínima de la Oferta durante la Puja 1.00%; Tipo Variación: Precio total" [ref=e213]':
+            - cell [ref=e214]
+            - cell "Variación mínima de la Oferta durante la Puja" [ref=e215]
+            - 'cell "1.00%; Tipo Variación: Precio total" [ref=e216]':
+              - text: 1.00%;
+              - text: "Tipo Variación: Precio total"
+      - button "Regresar" [ref=e217] [cursor=pointer]:
+        - img [ref=e218]
+        - text: Regresar
+    - generic [ref=e220]: Copyright © 2008 - 2025 Servicio Nacional de Contratación Pública.
+  - img "tramites_rapidos" [ref=e222]
+  - generic [ref=e223]:
+    - generic [ref=e224]: "Tipo de Actualización:"
+    - radio [ref=e225]
+    - text: Actualización CPC
+    - link "ayuda" [ref=e226] [cursor=pointer]:
+      - /url: "#"
+      - img "ayuda" [ref=e227]
+    - radio [ref=e228]
+    - text: Indicadores
+    - link "ayuda" [ref=e229] [cursor=pointer]:
+      - /url: "#"
+      - img "ayuda" [ref=e230]
+    - radio [ref=e231]
+    - text: Actualización Datos Generales
+    - link "ayuda" [ref=e232] [cursor=pointer]:
+      - /url: "#"
+      - img "ayuda" [ref=e233]
+    - radio [ref=e234]
+    - text: Procedimiento de Contratación (Revisión de herramienta)
+    - link "ayuda" [ref=e235] [cursor=pointer]:
+      - /url: "#"
+      - img "ayuda" [ref=e236]
+    - generic [ref=e237]: "Detalle de Actualización:"
+    - textbox [ref=e238]
+    - text: "Código de Verificación: 86519"
+    - textbox [ref=e239]
+    - link "ayuda" [ref=e240] [cursor=pointer]:
+      - /url: "#"
+      - img "ayuda" [ref=e241]
+    - button "Enviar Actualización" [ref=e243]
+  - img "tramites_rapidos" [ref=e245]
+  - generic [ref=e246]:
+    - generic [ref=e247]: "Tipo de Actualización:"
+    - radio [ref=e248]
+    - text: Actualización CPC
+    - link "ayuda" [ref=e249] [cursor=pointer]:
+      - /url: http://localhost:3000/ProcesoContratacion/compras/PC/ProcesoPujasSubastaN.cpe?idSoliCompra=Hs-oKhhHIyCIUq-l0i1JLTPPeAuqLbjMM-rVLdsjAiY,#
+      - img "ayuda" [ref=e250]
+    - radio [ref=e251]
+    - text: Indicadores
+    - link "ayuda" [ref=e252] [cursor=pointer]:
+      - /url: http://localhost:3000/ProcesoContratacion/compras/PC/ProcesoPujasSubastaN.cpe?idSoliCompra=Hs-oKhhHIyCIUq-l0i1JLTPPeAuqLbjMM-rVLdsjAiY,#
+      - img "ayuda" [ref=e253]
+    - radio [ref=e254]
+    - text: Actualización Datos Generales
+    - link "ayuda" [ref=e255] [cursor=pointer]:
+      - /url: http://localhost:3000/ProcesoContratacion/compras/PC/ProcesoPujasSubastaN.cpe?idSoliCompra=Hs-oKhhHIyCIUq-l0i1JLTPPeAuqLbjMM-rVLdsjAiY,#
+      - img "ayuda" [ref=e256]
+    - radio [ref=e257]
+    - text: Procedimiento de Contratación (Revisión de herramienta)
+    - link "ayuda" [ref=e258] [cursor=pointer]:
+      - /url: http://localhost:3000/ProcesoContratacion/compras/PC/ProcesoPujasSubastaN.cpe?idSoliCompra=Hs-oKhhHIyCIUq-l0i1JLTPPeAuqLbjMM-rVLdsjAiY,#
+      - img "ayuda" [ref=e259]
+    - generic [ref=e260]: "Detalle de Actualización:"
+    - textbox [ref=e261]
+    - text: "Código de Verificación: 63694"
+    - textbox [ref=e262]
+    - link "ayuda" [ref=e263] [cursor=pointer]:
+      - /url: http://localhost:3000/ProcesoContratacion/compras/PC/ProcesoPujasSubastaN.cpe?idSoliCompra=Hs-oKhhHIyCIUq-l0i1JLTPPeAuqLbjMM-rVLdsjAiY,#
+      - img "ayuda" [ref=e264]
+    - button "Enviar Actualización" [ref=e266]

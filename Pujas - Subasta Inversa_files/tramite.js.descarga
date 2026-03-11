@@ -1,0 +1,505 @@
+var bandTipo = document.getElementById("tipo_tramite").value;
+var ci_ruc = document.getElementById("ci_ruc_tramite").value;
+var razon_social = document.getElementById("razon_social_tramite").value;
+var usuario = document.getElementById("usuario_tramite").value;
+var provincia = document.getElementById("provincia_tramite").value;
+var pathImg = '/ProcesoContratacion/app/webroot/compras';
+
+//Estilos
+var cssTramites = document.createElement("style");
+cssTramites.type = "text/css";
+cssTramites.innerHTML = '.accionesRapidasFijoBtn {' +
+        'z-index: 99999;' +
+        'display:scroll;' +
+        'opacity: 0.5;' +
+        'position:fixed;' +
+        'float:left;' +
+        'right:0px;' +
+        'bottom:220px;' +
+        '}' +
+        '.accionesRapidasFijo {' +
+        'display:scroll;' +
+        'opacity: 0.5;' +
+        'position:fixed;' +
+        'bottom:12.5px;' +
+        'right:-465px;' +
+        'background-color:#2d3573;' +
+        'border-top-left-radius: 10px;' +
+        'color: #ffffff;' +
+        'height: auto;' +
+        'width:450px;' +
+        'float:left;' +
+        'z-index: 99999;' +
+        'padding:5px; ' +
+        '}' +
+        '.accionesRapidasDetalleFijo {' +
+        'height:100px;' +
+        'width:433px;' +
+        'padding:5px;' +
+        '}' +
+        '.accionesRapidasProcesoFijo {' +
+        'width:433px;' +
+        'padding:5px;' +
+        '}' +
+        '.accionesRapidasSelectFijo {' +
+        'width:445px;' +
+        '}' +
+        'a.tooltip {outline:none;}' +
+        'a.tooltip:hover {text-decoration:none;}' +
+        'a.tooltip span {z-index:10;display:none;padding:5px 5px 5px 5px;margin-top:30px; margin-left:-175px;width:200px;line-height:16px;}' +
+        'a.tooltip:hover span{display:inline; position:absolute; border:1px solid #FFF;  color:#1E145B;background:#ece9fa;}' +
+        'a.tooltip span{border-radius:5px;box-shadow: 0px 0px 8px 4px #666;opacity: 1;}';
+
+
+document.body.appendChild(cssTramites);
+
+var img = document.createElement('div');
+img.innerHTML = '<img src="' + pathImg + '/img/tramite_btn.png" alt="tramites_rapidos" height="auto" width="56" title="Tr&aacute;mite SOCE">';
+var container = document.createElement('div');
+var imgTool = '<img src="' + pathImg + '/img/tooltip.png" alt="ayuda" height="12" width="12">';
+var codProcContainer = '<div id="codProcContainer" style="display: none">' +
+        '<div class="left"><b>C&oacute;digo de Procedimiento:</b></div>' +
+        '<input class="accionesRapidasProcesoFijo" type="text" id="codProcRev" name="codProcRev"/>' +
+        '<br><br>' +
+        '</div>';
+var captchaContent = '<b>C&oacute;digo de Verificaci&oacute;n:</b>&nbsp; <span id="txtCaptchaDiv" style="background-color:#211B5B;color:#B5B3B1;padding:5px;font-size: 150%;"></span>' +
+        '<input type="hidden" id="txtCaptcha"/>' +
+        '&nbsp;<input type="text" name="txtInput" id="txtInput" size="15" />' +
+        '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span>Ingresar el C&oacute;digo de Verificaci&oacute;n autogenerado.</span></a><br>' +
+        '<br>' +
+        '<br>' +
+        '<div class="center"><input type="button" name="sendButton" id="sendButton" value="Enviar Actualizaci&oacute;n"></div>';
+
+
+if (bandTipo === 'Entidad')
+{
+    var radiosName = 'tramiteRadioEnt';
+    container.innerHTML = '<div class="center"><b>Tipo de Actualizaci&oacute;n:</b></div><br>' +
+//            '<input type="radio" id="tramiteRadioEnt_1" name="tramiteRadioEnt" value="7" tipoTramite="Reseteo Contraseña">Reseteo Contraseña' +
+//            '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span><b>Solicitud de cambio de la direcci&oacute;n:</b>Se debe requerir cuando el usuario Administrador del Portal olvid&oacute; la contrase&ntilde;a del SOCE. <br><br></span></a><br>' +
+            '<input type="radio" id="tramiteRadioEnt_1" name="tramiteRadioEnt" value="8" tipoTramite="Actualización Datos Generales">Actualización Datos Generales' +
+            '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span>Detallar la información que desea actualizar (Dirección, teléf., nombre comercial, razón social) </span></a><br>' +
+            '<input type="radio" id="tramiteRadioEnt_2" name="tramiteRadioEnt" value="4" tipoTramite="Procedimiento de Contratación (Revisión de herramienta)">Procedimiento de Contratación (Revisión de herramienta)' +
+            '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span>Detallar el inconveniente presentado con la funcionalidad de la herramienta.</span></a><br>' +
+            '<input type="radio" id="tramiteRadioEnt_3" name="tramiteRadioEnt" value="5" tipoTramite="Reprogramación de Procedimientos">Reprogramación de Procedimientos' +
+            '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span>Esta opción únicamente aplica para los casos establecidos en el Art. 7 de la Resol. SERCOP 0072.</span></a><br>' +
+            '<br>' +
+            '<br>' +
+            codProcContainer +
+            '<b>Detalle de Actualizaci&oacute;n:</b>' +
+            '<br>' +
+            '<textarea class="accionesRapidasDetalleFijo" id="detallePeticion" name="detallePeticion">' +
+            '</textarea>' +
+            '<br>' +
+            '<br>' + captchaContent;
+}
+
+
+if (bandTipo === 'Empresa')
+{
+    var radiosName = 'tramiteRadioEmpresa';
+    container.innerHTML = '<div class="center"><b>Tipo de Actualizaci&oacute;n:</b></div><br>' +
+            '<input type="radio" id="tramiteRadioEnt_4" name="' + radiosName + '" value="6" tipoTramite="Actualización CPC">Actualización CPC' +
+            '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span>Detallar si desea INCREMENTAR o ELIMINAR códigos CPC a nivel 5 dígitos. Recuerde que en una sola solicitud puede ingresar el listado de códigos CPC.</span></a><br>' +
+            '<input type="radio" id="tramiteRadioEnt_5" name="' + radiosName + '" value="3" tipoTramite="Indicadores">Indicadores' +
+            '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span>Detallar el indicador que desea actualizar (Tamaño de empresa, Activos y Pasivos, EPS, etc)</span></a><br>' +
+            '<input type="radio" id="tramiteRadioEnt_6" name="' + radiosName + '" value="8" tipoTramite="Actualización Datos Generales">Actualización Datos Generales' +
+            '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span>Detallar la información que desea actualizar (Dirección, teléf., nombre comercial, razón social)</span></a><br>' +
+            '<input type="radio" id="tramiteRadioEnt_7" name="' + radiosName + '" value="4" tipoTramite="Procedimiento de Contratación (Revisión de herramienta)">Procedimiento de Contratación (Revisión de herramienta)' +
+            '&nbsp;&nbsp;<a href="#" class="tooltip">' + imgTool + '<span>Detallar el inconveniente presentado con la funcionalidad de la herramienta.<br>En caso que requiera realizar una denuncia remitir al correo alerta@sercop.gob.ec</span></a><br>' +
+            '<br>' +
+            '<br>' +
+            codProcContainer +
+            '<div class="left"><b>Detalle de Actualizaci&oacute;n:</b></div>' +
+            '<textarea class="accionesRapidasDetalleFijo" id="detallePeticion" name="detallePeticion">' +
+            '</textarea>' +
+            '<br>' +
+            '<br>' + captchaContent;
+}
+
+
+img.setAttribute('class', 'accionesRapidasFijoBtn');
+img.setAttribute('id', 'botonContainer');
+img.setAttribute('state', 'closed');
+container.setAttribute('class', 'accionesRapidasFijo');
+container.setAttribute('id', 'formulario');
+container.setAttribute('state', 'closed');
+document.body.appendChild(img);
+document.body.appendChild(container);
+
+generarCaptcha();
+
+document.getElementById("botonContainer").addEventListener('click', function () {
+    if (document.getElementById("botonContainer").getAttribute('state') === 'closed')
+    {
+        moveOpenBtn(document.getElementById("botonContainer"));
+        moveOpenContainer(document.getElementById("formulario"));
+        document.getElementById("botonContainer").setAttribute('state', 'open');
+    } else
+    {
+        moveCloseBtn(document.getElementById("botonContainer"));
+        moveCloseContainer(document.getElementById("formulario"));
+        document.getElementById("botonContainer").setAttribute('state', 'closed');
+    }
+});
+
+var allRadios = document.getElementsByName(radiosName);
+var contaRadios;
+
+for (contaRadios = 0; contaRadios < allRadios.length; contaRadios++) {
+    document.getElementById(allRadios[contaRadios].id).addEventListener('click', function () {
+        if (this.value === '4' || this.value === '5') {
+            document.getElementById('codProcRev').value = '';
+            document.getElementById('codProcContainer').style.display = 'block';
+        } else {
+            document.getElementById('codProcRev').value = '';
+            document.getElementById('codProcContainer').style.display = 'none';
+        }
+    });
+}
+
+
+document.getElementById('sendButton').addEventListener('click', function () {
+    var varValidacion = checkSelectedRadio(radiosName);
+    if (varValidacion)
+    {
+        if (varValidacion === '4' || varValidacion === '5') {
+            if (document.getElementById('codProcRev').value)
+            {
+                if (document.getElementById('detallePeticion').value)
+                {
+                    if (checkform())
+                    {
+                        sendDataAndSave(varValidacion, document.getElementById('detallePeticion').value, ci_ruc, razon_social, usuario, document.getElementById('codProcRev').value, radiosName, bandTipo, provincia);
+                    }
+                } else
+                {
+                    alert("El campo 'Detalle de Actualizaci\xF3n' es obligatorio.");
+                }
+            } else
+            {
+                alert("El campo 'C\xF3digo de Procedimiento' es obligatorio.");
+            }
+        } else {
+            if (document.getElementById('detallePeticion').value)
+            {
+                if (checkform())
+                {
+                    sendDataAndSave(varValidacion, document.getElementById('detallePeticion').value, ci_ruc, razon_social, usuario, 'N/A', radiosName, bandTipo, provincia);
+                }
+            } else
+            {
+                alert("El campo 'Detalle de Actualizaci\xF3n' es obligatorio.");
+            }
+        }
+    } else
+    {
+        alert("Por favor seleccione al menos un Tipo de Actualizaci\xF3n.");
+    }
+});
+
+function generarCaptcha()
+{
+    var a = Math.ceil(Math.random() * 9) + '';
+    var b = Math.ceil(Math.random() * 9) + '';
+    var c = Math.ceil(Math.random() * 9) + '';
+    var d = Math.ceil(Math.random() * 9) + '';
+    var e = Math.ceil(Math.random() * 9) + '';
+
+    var code = a + b + c + d + e;
+    // Se quitan estas validaciones por que da no ingresa desde de esta condición provocando el error del código Incorrecto
+    // if (typeof ($('txtCaptcha').value) != 'undefined' && $('txtCaptcha').value != null)
+
+    document.getElementById("txtCaptcha").value = code;
+    document.getElementById("txtCaptchaDiv").innerHTML = code;
+}
+
+
+
+function checkform() {
+    var motivo = "";
+
+    if (document.getElementById('txtInput').value === "") {
+        motivo += "El campo 'C\xf3digo de Verificaci\xf3n' es obligatorio.\n";
+    }
+
+    if (document.getElementById('txtInput').value !== "") {
+
+        if (ValidCaptcha() === false) {
+            motivo += "El 'C\xf3digo de Verificaci\xf3n' no corresponde al ingresado.\n";
+        } else {
+            return true;
+        }
+    }
+
+    if (motivo !== "") {
+        alert(motivo);
+        return false;
+    }
+}
+
+
+
+
+
+function ValidCaptcha() {
+    var str1 = removeSpaces(document.getElementById('txtCaptcha').value);
+    var str2 = removeSpaces(document.getElementById('txtInput').value);
+    if (str1 === str2) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+
+function removeSpaces(string) {
+    return string.split(' ').join('');
+}
+
+function moveOpenBtn(elem) {
+    generarCaptcha();
+    var right = 0;
+    function frame() {
+        right += 10;
+        elem.style.right = right + 'px';
+        if (right === 460) {
+            clearInterval(id);
+            document.getElementById("botonContainer").style.opacity = "1";
+        }
+    }
+    var id = setInterval(frame, 1);
+}
+
+function moveOpenContainer(elem) {
+    generarCaptcha();
+    var right = -460;
+    function frame() {
+        right += 10;
+        elem.style.right = right + 'px';
+        if (right === 0) {
+            clearInterval(id);
+            document.getElementById("formulario").style.opacity = "1";
+        }
+    }
+    var id = setInterval(frame, 1);
+}
+
+function moveCloseBtn(elem) {
+    var right = 460;
+    function frame() {
+        right -= 10;
+        elem.style.right = right + 'px';
+        if (right === 0) {
+            clearInterval(id);
+            document.getElementById("botonContainer").style.opacity = "0.5";
+        }
+    }
+    var id = setInterval(frame, 1);
+}
+
+function moveCloseContainer(elem) {
+    var right = 0;
+    function frame() {
+        right -= 10;
+        elem.style.right = right + 'px';
+        if (right === -460) {
+            clearInterval(id);
+            document.getElementById("formulario").style.opacity = "0.5";
+        }
+    }
+    var id = setInterval(frame, 1);
+}
+
+function checkSelectedRadio(radioName)
+{
+    var seleccionado = '';
+    var allRadiosFn = document.getElementsByName(radioName);
+    var contaRadiosFn;
+
+    for (contaRadiosFn = 0; contaRadiosFn < allRadiosFn.length; contaRadiosFn++) {
+
+        if (document.getElementById(allRadiosFn[contaRadiosFn].id).checked)
+        {
+            seleccionado = allRadiosFn[contaRadiosFn].value;
+        }
+    }
+    return seleccionado;
+}
+
+function unCheckSelectedRadio(radioName)
+{
+    var allRadiosFn = document.getElementsByName(radioName);
+    var contaRadiosFn;
+
+    for (contaRadiosFn = 0; contaRadiosFn < allRadiosFn.length; contaRadiosFn++) {
+
+        document.getElementById(allRadiosFn[contaRadiosFn].id).checked = false;
+
+    }
+}
+
+function sendDataAndSave(dataType, detalle, ci_ruc, razon_social, usuario, codigo_procedimiento, radiosName, tipo, provincia)
+{
+    var url = pathImg + "/TramiteRapido/tramite.php";
+    var tipoTramite = dataType;
+    minAjax({
+        url: url,
+        type: "POST",
+        data: {
+            data: dataType,
+            detalle: detalle,
+            ci_ruc: ci_ruc,
+            razon_social: razon_social,
+            usuario: usuario,
+            codigo_procedimiento: codigo_procedimiento,
+            tipo: tipo,
+            provincia: provincia,
+            tipoActualizacion: document.querySelector('input[value="' + dataType + '"]').getAttribute("tipoTramite")
+        },
+        //CALLBACK FUNCTION with RESPONSE as argument
+        success: function (data) {
+            var var2 = data.replace("\n", "");
+            var resetContent = function () {
+                generarCaptcha();
+                unCheckSelectedRadio(radiosName);
+                document.getElementById('txtInput').value = '';
+                document.getElementById('detallePeticion').value = '';
+                document.getElementById('codProcRev').value = '';
+                document.getElementById('codProcContainer').style.display = 'none';
+
+                moveCloseBtn(document.getElementById("botonContainer"));
+                moveCloseContainer(document.getElementById("formulario"));
+                document.getElementById("botonContainer").setAttribute('state', 'closed');
+
+            };
+            if (isNumeric(var2)) {
+                if (tipoTramite === 'CodML001') {
+                    alert("Sugerencia Enviada Correctamente! El SERCOP procesar\xE1 su sugerencia y se comunicar\xE1 con Ud.");
+                } else {
+                    alert("Trámite Enviado Correctamente!\n\t\t" + var2);
+                }
+                resetContent();
+            } else if (var2 === 'NO_SESSION') {
+                alert("\t\t\t\t ¡ERROR!\nEl usuario  no tiene una session activa!");
+                resetContent();
+            } else if (var2 === 'NO_EMAIL') {
+                alert("\t\t\t\t\t ¡ALERTA!\n Estimado para poder ingresar su requerimiento debe registrar su correo electrónico");
+                resetContent();
+            } else {
+                alert("Existe un error por favor intente mas tarde");
+                resetContent();
+            }
+        }
+
+    });
+}
+
+function isNumeric(val) {
+    return /^-?\d+$/.test(val);
+}
+
+/*|--minAjax.js--|
+ |--(A Minimalistic Pure JavaScript Header for Ajax POST/GET Request )--|
+ */
+function initXMLhttp() {
+
+    var xmlhttp;
+    if (window.XMLHttpRequest) {
+        //code for IE7,firefox chrome and above
+        xmlhttp = new XMLHttpRequest();
+    } else {
+        //code for Internet Explorer
+        xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+    }
+
+    return xmlhttp;
+}
+
+function minAjax(config) {
+
+    if (!config.url) {
+
+        if (config.debugLog === true)
+            console.log("No Url!");
+        return;
+
+    }
+
+    if (!config.type) {
+
+        if (config.debugLog === true)
+            console.log("No Default type (GET/POST) given!");
+        return;
+
+    }
+
+    if (!config.method) {
+        config.method = true;
+    }
+
+
+    if (!config.debugLog) {
+        config.debugLog = false;
+    }
+
+    var xmlhttp = initXMLhttp();
+
+    xmlhttp.onreadystatechange = function () {
+
+        if (xmlhttp.readyState === 4 && xmlhttp.status === 200) {
+
+            if (config.success) {
+                config.success(xmlhttp.responseText, xmlhttp.readyState);
+            }
+
+            if (config.debugLog === true)
+                console.log("SuccessResponse");
+            if (config.debugLog === true)
+                console.log("Response Data:" + xmlhttp.responseText);
+
+        } else {
+
+            if (config.debugLog === true)
+                console.log("FailureResponse --> State:" + xmlhttp.readyState + "Status:" + xmlhttp.status);
+        }
+    }
+
+    var sendString = [],
+            sendData = config.data;
+    if (typeof sendData === "string") {
+        var tmpArr = String.prototype.split.call(sendData, '&');
+        for (var i = 0, j = tmpArr.length; i < j; i++) {
+            var datum = tmpArr[i].split('=');
+            sendString.push(encodeURIComponent(datum[0]) + "=" + encodeURIComponent(datum[1]));
+        }
+    } else if (typeof sendData === 'object' && !(sendData instanceof String || (FormData && sendData instanceof FormData))) {
+        for (var k in sendData) {
+            var datum = sendData[k];
+            if (Object.prototype.toString.call(datum) === "[object Array]") {
+                for (var i = 0, j = datum.length; i < j; i++) {
+                    sendString.push(encodeURIComponent(k) + "[]=" + encodeURIComponent(datum[i]));
+                }
+            } else {
+                sendString.push(encodeURIComponent(k) + "=" + encodeURIComponent(datum));
+            }
+        }
+    }
+    sendString = sendString.join('&');
+
+    if (config.type === "GET") {
+        xmlhttp.open("GET", config.url + "?" + sendString, config.method);
+        xmlhttp.send();
+
+        if (config.debugLog === true)
+            console.log("GET fired at:" + config.url + "?" + sendString);
+    }
+    if (config.type === "POST") {
+        xmlhttp.open("POST", config.url, config.method);
+        xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xmlhttp.send(sendString);
+
+        if (config.debugLog === true)
+            console.log("POST fired at:" + config.url + " || Data:" + sendString);
+    }
+}

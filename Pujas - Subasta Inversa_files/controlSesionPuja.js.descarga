@@ -1,0 +1,135 @@
+
+var userSesionActivo=true;
+
+function mostrarAlertaUsuarioPuja(tipo = 1)
+   {
+        if (tipo === 1){
+            setTimeout("fnControlEventosPuja('CTRL_PUJA','')",0);
+        }
+        else{
+            setTimeout("fnControlEventosPuja('CTRL_SESSION','')",0);
+        }
+   }
+
+function mostrarAlertaUsuarioPujaSession(){
+    
+    window.onstorage = event => {
+        if (event.key !== 'now') {
+            return;
+        }
+        else {
+            event.preventDefault();
+            idSoliCompraEnc = document.getElementById('idSoliCompraEncrip').value;
+            document.location = '../PC/informacionProcesoContratacion2.cpe?idSoliCompra='+idSoliCompraEnc+'&banP=flgSP';
+        }     
+    };
+    localStorage.setItem('now', Date.now());
+}
+
+function fnVerificarSesionPuja(userId,personaId,idSoliCompra,sesId)
+{
+    var data = "userId=" + userId +"&personaId="+personaId +"&proceso="+idSoliCompra+"&sesId="+sesId;
+    var clazz = "TsegUsuarioSesionPuja";
+    var action = "verificarSesionActivaPuja2";
+    ajax_call ( data, clazz, action, fnResultadoVerificaSesion );
+}
+function fnResultadoVerificaSesion(result,resp)
+{
+    if(result === null)
+        userSesionActivo=false;
+       else
+        userSesionActivo=true;
+}
+
+function fnControlEventosPuja(tipo,html)
+{
+    fnDibujaMensaje(tipo,html);
+    document.getElementById('capapopupPuja').style.visibility='visible';
+    document.getElementById('ContenedorPuja').style.visibility='visible';
+}
+
+function fnDibujaMensaje(tipo,html)
+{
+    if (tipo==='CTRL_PUJA')
+    {
+        document.getElementById('ContenedorPuja').innerHTML = fnDobleUsuarioPuja();
+        
+    }
+    else if (tipo==='CTRL_SESSION'){
+        document.getElementById('ContenedorPuja').innerHTML = fnUsuarioPujaSessionAnterior();
+    }
+}
+
+function fnDobleUsuarioPuja()
+{
+    var accionBack= "fnCerrarPopupPuja();";
+       
+    var html='<div id="mensajePuja" class="capaPopPuja" > ';
+	html+='<div id="contenidopopupPuja" style="visibility: visible; opacity: 1; display: block;">';
+	html+='<div id="titulopopup">';
+	html+='<div id="cerrarpopupnoticia" class="cerrarPopupNoticiaPuja" ><table width="100%"><tr><td width="90%"><strong>!!Alerta de ingreso!!</strong></td></tr></table></div>';
+	html+='</div>';
+	html+='<div class="cuerpoTextoPopupPuja" style="height: 100px;">';
+	html+='<span class="textoCabeceraPuja" align="justify"><strong>En este momento ya existe un usuario participando en la etapa de puja.</strong></span>';
+	html+='<div id="textoarticulo" class="textoarticulo">';
+	html+='<br><img src="../img/detalle.GIF"  alt="" border="0">Tenga presente que únicamente un usuario podrá participar.';
+	html+='<br><img src="../img/detalle.GIF"  alt="" border="0">¿Desea de todos modos continuar?';
+	html+="<div id='titulopopup1' align='center'><br><input id='btnEntrar' type='submit' value='Aceptar' name='btnEntrar' onclick='fnAceptarPopupPuja()' />              ";
+	html+='<input id="btnCerrar" type="submit" value="Cancelar" name="btnCancelar" onclick=" '+accionBack+'"/>';
+	html+='</div>';
+	html+='</div>';
+	html+='</div></div>';
+
+    return html;
+}
+
+function fnUsuarioPujaSessionAnterior()
+{      
+    var html='<div id="mensajePuja" class="capaPopPuja" > ';
+	html+='<div id="contenidopopupPuja" style="visibility: visible; opacity: 1; display: block;">';
+	html+='<div id="titulopopup">';
+	html+='<div id="cerrarpopupnoticia" class="cerrarPopupNoticiaPuja"><table width="100%"><tr><td width="90%"><strong>!!Alerta de ingreso!!</strong></td></tr></table></div>';
+	html+='</div>';
+	html+='<div class="cuerpoTextoPopupPuja" style="height: 100px; padding-top: 15px; padding-right: 10px;">';
+	html+='<div style="padding-top: 15px"><span class="textoarticulo" align="justify">Se inició una nueva sesión en otra ventana de su navegador, por lo cual aquí no podrá realizar acciones dentro del presente procedimiento de contratación.</span></div>';
+        html+='<div style="padding-top: 15px"><span class="textoarticulo" align="justify"">Recuerde que únicamente puede acceder desde una ventana del navegador y mantener activa una sesión por usuario</span></div>';
+        html+="<div id='titulopopup1' align='center'><br><input id='btnEntrar' type='submit' value='Aceptar' name='btnEntrar' onclick='fnCerrarPopupPuja()'/>";
+	html+='</div>';
+	html+='</div></div>';
+    return html;
+}
+
+function fnAceptarPopupPuja()
+{
+    fnInactivarOtrasSesionesPuja(document.getElementById('forUsuario').value,document.getElementById('personaId').value,document.getElementById('idSoliCompra').value,document.getElementById('usuarioId').value);
+    window.location = '../exe/ProcesoPujasSubasta_exe.php'+location.search;
+}
+
+function fnCerrarPopupPuja()
+{
+    document.getElementById('capapopupPuja').style.visibility='hidden';
+    document.getElementById('ContenedorPuja').style.visibility='hidden';
+    document.getElementById('mensajePuja').style.visibility='hidden';
+    document.getElementById('contenidopopupPuja').style.visibility='hidden';
+}
+
+function fnInactivarSesion(userId,personaId,proceso){
+    var data = "userId=" + userId +"&personaId="+personaId +"&proceso="+proceso;
+    var clazz = "TsegUsuarioSesionPuja"; 
+    var action = "inactivarSesionPuja";
+    ajax_call(data, clazz, action);
+}
+
+function fnInactivarOtrasSesionesPuja(userId,personaId,proceso,usuarioId){
+    var data = "userId=" + userId +'&personaId='+personaId +"&proceso="+proceso+"&usuarioId="+usuarioId;
+    var clazz = "TsegUsuarioSesionPuja"; 
+    var action = "inactivarOtrasSesionesPuja";
+    ajax_call(data, clazz, action);
+}
+
+function nobackbutton(){
+       window.location.hash="no-back-button";
+       window.location.hash="Again-No-back-button"; //chrome
+       window.onhashchange=function(){window.location.hash="no-back-button";};
+ }
+ 

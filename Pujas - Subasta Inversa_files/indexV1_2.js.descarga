@@ -1,0 +1,231 @@
+
+var delayTime=300;
+var delayTime1=0;
+var delayEffec=1;
+var opacyHesde=0;
+var opacyHasta=1;
+function _lCominc()
+{
+    var RUC= document.getElementById('txtRUCRecordatorio').value;
+    var login= document.getElementById('txtLogin').value;
+    var Passw= document.getElementById('txtPassword').value;
+    setTimeout("fncControlEventos('CARGANDO','')",delayTime1);
+    document.getElementById('txtRUCRecordatorio').focus()
+    document.getElementById('btnEntrar').style="display: none"
+    if (RUC=='' || login =='' || Passw=='')
+    {
+        HideEffect(document.getElementById('index'));
+        setTimeout("fncControlEventos('EERRL')",delayTime);
+	document.getElementById('txtRUCRecordatorio').value='';
+	document.getElementById('txtLogin').value='';
+	document.getElementById('txtPassword').value='';
+        document.getElementById('btnEntrar').style="display: block"
+    }
+    else
+    {
+	var data='txtRUCRecordatorio='+RUC+'&txtLogin='+login+'&txtPassword='+md5 (Passw);
+	var clazz = "Usuario";
+	var action = "hacerLoginAjaxV1";
+	ajax_call ( data, clazz, action, _cumpLog);
+    }
+}
+function _cumpLog(result,resp)
+{
+       if(result != ""){
+        if(result.a=='RDU')//Tiene session ya abierta en otro equipo o esplorador
+            {
+		document.getElementById('txtVerifica').value=result.b;
+                setTimeout("fncControlEventos('RDU','')",delayTime1);
+            }
+        if(result.a =='RUU')//Registro unico en el sistema no hay sessiones activas
+            {
+		document.getElementById('txtVerifica').value=result.b;		
+                fncAceptaCerrar();
+            }
+       if (result.a!='RDU' && result.a!='RUU')
+             {
+		html=mensajeGenerico(result.mensaje);
+                 setTimeout("fncControlEventos('GENERICO','"+html+"')",delayTime1);
+             }
+        if (result.a == 'NOPASSW'){
+            document.location.href = 'EP/ReseteoContraseniaProveedor.cpe';
+        }
+    }
+}
+
+function mensajeGenerico(html)
+{
+return html;
+}
+
+
+function pausecomp(millis)
+{
+var date = new Date();
+var curDate = null;
+
+do { curDate = new Date(); }
+while(curDate-date < millis);
+}
+
+function fncDatosIncorrectos()
+{
+    var html;
+	html ='<div id="mensaje" class="capaPop" > ';
+        html+='<div id="contenidopopup" style="visibility: visible; opacity: 1; display: block;">';
+        html+='<div id="titulopopup"></div>';
+        html+='<div id="cerrarpopupRojo" class="cerrarpopupRojo" ><table width="100%"><tr><td width="90%"><strong>!!Error de ingreso!!';
+        html+='</strong></td><td align="right" width="10%" ><strong><a href ="#" onclick="cerrarpop();" >X</a></strong></td></tr></table></div>';
+        html+='<div class="cuerpotextopopup" style="height: 120px;">';
+        html+='<br><span class="textoarCabecera"><strong>El Ruc, usuario y contraseña indicados no corresponden a ningun usuario registrado.</strong></span></br>';
+        html+='<div  id="textoarticulo" class="textoarticulo">';
+ 	html+='				<ul>';
+	html+='				<li>Verifique que todos los campos esten llenos.</li>';
+	html+='				<li>Revise que el RUC, usuario y contraseña sean los correctos.</li>';
+	html+='				</ul>';
+        html+='			</div>';
+        html+='		</div>';
+        html+='</div></div>';
+     return html;
+}
+
+function fncDobleUsuario()
+{
+    var html='<div id="mensaje" class="capaPop" > ';
+	html+='<div id="contenidopopup" style="visibility: visible; opacity: 1; display: block;">';
+	html+='<div id="titulopopup">';
+	html+='<div id="cerrarpopupnoticia" class="cerrarpopupnoticia" ><table width="100%"><tr><td width="90%"><strong>!!Alerta de ingreso!!</strong></td><td align="right" ><a href ="#" onclick="cerrarpop()" >X</a></td></tr></table></div>';
+	html+='</div>';
+	html+='<div class="cuerpotextopopup" style="height: 120px;">';
+	html+='<span class="textoarCabecera" align="justify"><strong>El usuario con el que esta intentando ingresar ya tiene una sesión activa.</strong></span>';
+	html+='<div id="textoarticulo" class="textoarticulo">';
+	html+='<br><img src="img/detalle.GIF"  alt="" border="0">Tenga presente que si cierra una sesión activa podría cancelar algún proceso que este manipulando.';
+	html+='<br><img src="img/detalle.GIF"  alt="" border="0">Desea de todos modos terminar la sesión que mantiene en el sistema?.';
+	html+="<div id='titulopopup1' align='center'><br><input id='btnEntrar' type='submit' value='Aceptar' name='btnEntrar' onclick='fncAceptaCerrar()' />";
+	html+='<input id="btnCerrar" type="submit" value="Cancelar" name="btnEntrar" onclick="cerrarpop()" />';
+	html+='</div>';
+	html+='</div>';
+	html+='</div></div>';
+	return html;
+}
+
+
+
+function fncCargandoLog()
+{
+    var html='<div> <div id="mensaje" class="capaCargando" > <img width="90" height="90" src="/ProcesoContratacion/app/webroot/compras/img/cargandolog.gif" name"log"/> </div> ';
+	 html+='<!--<div id ="capaMensajeCarga" class="capaMensajeCarga" >Cargando...</div>--></div>';
+     return html;
+}
+/**
+ * controla los diferentes tipos de mensajes
+ */
+    function fncDibujaMensaje(tipo,html)
+    {
+    if (tipo=='CARGANDO')
+        {
+           document.getElementById('Contenedor').innerHTML=fncCargandoLog();
+        }
+    if (tipo=='EERRL')
+        {
+            document.getElementById('Contenedor').innerHTML=fncDatosIncorrectos();	  
+        }
+    if (tipo=='RDU')
+        {
+           document.getElementById('Contenedor').innerHTML=fncDobleUsuario();
+        }
+    if (tipo=='GENERICO')
+        {
+           document.getElementById('Contenedor').innerHTML=mensajeGenerico(html);
+        }
+
+
+    }
+/**
+ * Controla los eventos del
+ */
+    function fncControlEventos(tipo,html)
+    {
+
+	fncDibujaMensaje(tipo,html);
+        document.getElementById('capapopup').style.visibility='visible';
+        document.getElementById('Contenedor').style.visibility='visible';
+    }
+
+    function delayTransparencia(i)
+    {
+	setTimeout('effectoTransparencia('+i+')',300);
+    }
+
+    function effectoTransparencia(i)
+    {
+	document.getElementById('capapopup').style.opacity=i;
+    }
+       
+    function fncAceptaCerrar()
+    {
+    let Passw= document.getElementById('txtPassword').value;
+    document.getElementById('txtPassword').value = md5(Passw);
+	document.getElementById('frmIngreso').action='exe/login_exe_2.php';
+	document.getElementById('frmIngreso').method='POST';
+	document.getElementById('frmIngreso').submit();
+        cerrarPopSessionMultiple();
+   }
+   
+   function cerrarPopSessionMultiple(){
+       document.getElementById('mensaje').style.visibility='hidden';
+       document.getElementById('contenidopopup').style.visibility='hidden';
+   }
+
+function funcStopLoad()
+{
+        document.getElementById('capapopup').style.visibility='hidden';
+        document.getElementById('Contenedor').style.visibility='hidden';
+        document.getElementById('mensaje').style.visibility='hidden';
+        document.getElementById('contenidopopup').style.visibility='hidden';
+         ShowEffect('index');
+}
+
+    function cerrarpop()
+    {
+        document.getElementById('txtRUCRecordatorio').value='';
+        document.getElementById('txtLogin').value='';
+        document.getElementById('txtPassword').value='';
+	document.getElementById('capapopup').style.visibility='hidden';
+        document.getElementById('Contenedor').style.visibility='hidden';
+        document.getElementById('mensaje').style.visibility='hidden';
+        document.getElementById('contenidopopup').style.visibility='hidden';
+        document.getElementById('btnEntrar').style="display: block"        
+	ShowEffect('index');
+    }
+
+    function ShowEffect(element)
+    {
+       new Effect.Opacity(element,{duration:1, from:0, to:5.0});//efecto transparencia
+
+    }
+    function HideEffect(element)
+    {
+      // new Effect.Opacity(element,{duration:0.6, from:1.0, to:0.6});//Quitar efecto transparencia
+    }
+
+/*
+    function ShowEffect(element)
+    {
+       new Effect.Opacity(element,{duration:0.6, from:0, to:5.0});//efecto transparencia
+
+    }
+    function HideEffect(element)
+    {
+       new Effect.Opacity(element,{duration:0.6, from:1.0, to:0.6});//Quitar efecto transparencia
+    }*/
+    function cambiarFocus()
+    {
+        document.getElementById('btnEntrar').focus=true;
+    }
+function limpiarCampos()
+{
+    document.getElementById('txtRUCRecordatorio').value='';
+    document.getElementById('txtLogin').value='';
+    document.getElementById('txtPassword').value='';
+}
