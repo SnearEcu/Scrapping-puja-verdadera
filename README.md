@@ -24,13 +24,11 @@ La pagina queda disponible en:
 http://localhost:3000/ProcesoContratacion/compras/PC/ProcesoPujasSubastaN.cpe
 ```
 
-La pagina incluye un panel flotante local llamado `Bot de Puja` con:
+## Uso en la pagina real
 
-- `Variacion del bot`: cuanto baja el bot en cada nueva puja
-- `Limite minimo`: precio minimo a partir del cual deja de pujar
-- `Iniciar bot` / `Detener bot`
+Tambien deje una version para Tampermonkey en [tampermonkey/puja-bot.user.js](/C:/Users/omega/Programas/Scrapping%20puja%20verdadera/tampermonkey/puja-bot.user.js) con instrucciones en [TAMpermonkey-SETUP.md](/C:/Users/omega/Programas/Scrapping%20puja%20verdadera/TAMpermonkey-SETUP.md).
 
-El bot solo puja cuando el estado visible indica que vas perdiendo.
+Si quieres ver el bot sobre el entorno local, abre la URL de `localhost` con Tampermonkey activo. El servidor local ya no inyecta ningun panel por su cuenta.
 
 ## Endpoints utiles
 
